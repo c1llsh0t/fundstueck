@@ -3,32 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Fundstück – das tägliche Wortschürfen</title>
-  <meta name="description" content="Ein kostenloses tägliches Wortspiel: Sieben Begriffe, je eine Antwort. Wer Seltenes findet, schürft Edelsteine.">
-  <meta name="theme-color" content="#1b1612">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+  <title>Plunge – der tägliche Tauchgang · the daily plunge</title>
+  <meta name="description" content="Free daily word game: 7 prompts, 25 seconds each. Rare answers sink you deeper. Kostenloses tägliches Wortspiel auf Deutsch und Englisch.">
+  <meta name="theme-color" content="#0b2a44">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤿</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="sea" id="sea" aria-hidden="true">
+    <div class="bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
   <header class="topbar">
-    <button class="icon-btn" id="menuBtn" aria-label="Menü öffnen">☰</button>
-    <button class="logo" id="logoBtn">Fund<span>stück</span></button>
-    <button class="icon-btn" id="helpBtn" aria-label="Anleitung">?</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <button class="logo" id="logoBtn">PLUNGE</button>
+    <div class="top-right">
+      <button class="lang-btn" id="langBtn" aria-label="Sprache / Language">DE</button>
+      <button class="icon-btn" id="helpBtn" aria-label="?">?</button>
+    </div>
   </header>
 
-  <nav class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-inner">
-      <p class="drawer-title">Fundstück</p>
-      <button data-view="home">⛏️ Heutige Schicht</button>
-      <button data-view="endless">♾️ Endlos schürfen</button>
-      <button data-view="packs">🎒 Themenpakete</button>
-      <button data-view="archive">🗓️ Archiv</button>
-      <button data-view="stats">📊 Meine Funde</button>
-      <button data-view="settings">⚙️ Einstellungen</button>
-      <button data-view="help">❓ Anleitung &amp; FAQ</button>
-      <p class="drawer-foot">Kostenlos &amp; Open Source · keine Werbung, kein Konto</p>
-    </div>
-  </nav>
+  <aside class="gauge" id="gauge" aria-hidden="true">
+    <div class="gauge-track"><div class="gauge-fill" id="gaugeFill"></div><div class="gauge-diver" id="gaugeDiver">🤿</div></div>
+  </aside>
+
+  <nav class="drawer" id="drawer" aria-hidden="true"><div class="drawer-inner" id="drawerInner"></div></nav>
   <div class="scrim" id="scrim"></div>
 
   <main id="app"></main>
@@ -36,6 +35,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="data-en.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,51 +1,66 @@
-# 💎 Fundstück
+# 🤿 PLUNGE
 
-**Das tägliche Wortschürfen – komplett kostenlos, ohne Werbung, ohne Konto.**
+**Der tägliche Tauchgang · the daily plunge**
+Kostenloses Wortspiel auf Deutsch & Englisch: ohne Werbung, ohne Konto, Open Source.
+Free word game in German & English: no ads, no account, open source.
 
-Jeden Tag gibt es sieben Begriffe, für alle gleich. Zu jedem gibst du **eine** Antwort.
-Das Naheliegende ist Kiesel, das Seltene ist Diamant:
+---
 
-| Fund | Punkte | Bedeutung |
-|---|---|---|
-| 🪨 Kiesel | 1 | sagt fast jeder |
-| 🟤 Kupfer | 2 | häufig |
-| 🥈 Silber | 4 | gut |
-| 🥇 Gold | 7 | selten |
-| 💎 Diamant | 10 | kommt kaum jemand drauf |
+## 🇩🇪 So geht's
 
-Maximal sind 70 Punkte pro Tag möglich.
+- Jeden Tag **7 Begriffe**, für alle gleich.
+- **25 Sekunden** pro Begriff, um **eine** passende Sache zu nennen.
+- Häufige Antworten treiben oben, seltene sinken tief:
+  🫧 10 · 🐠 25 · 🐬 45 · 🐙 70 · 🦑 100 Punkte
+- Jeder Punkt = **15 m** Tiefe. 700 Punkte = **10.500 m**, der Grabenboden.
+- Unterwegs kommst du durch Dämmerzone, Mitternachtszone, Abyssal und Hadal, jeweils mit echten Tiefsee-Fakten.
 
-## Modi
+### Modi
+| | |
+|---|---|
+| 🤿 Täglicher Tauchgang | ein Tauchgang pro Tag |
+| ♾️ Endlos | so lange du willst |
+| 🎒 Themenpakete | Essen, Tiere, Natur, Alltag, Freizeit, Wissen |
+| ⟲ Archiv | verpasste Tage nachholen |
+| 🐡 Tauchparty | 2–8 Spieler abwechselnd an einem Gerät, mit Rangliste |
+| 📊 Statistik | Serie, tiefster Tauchgang, Fundverteilung |
+| 📋 Teilen | Ergebnis als Emoji-Reihe |
 
-- ⛏️ **Heutige Schicht**: sieben Begriffe pro Tag, für alle gleich
-- ♾️ **Endlos**: so lange spielen, wie du willst
-- 🎒 **Themenpakete**: Essen, Tiere, Natur, Alltag, Freizeit, Wissen
-- 🗓️ **Archiv**: verpasste Tage nachholen
-- 📊 **Meine Funde**: Serie, Bestwert, Fundverteilung
-- 📋 **Teilen**: Ergebnis als Emoji-Reihe kopieren
-- ☀️/🌙 helles und dunkles Design
+## 🇬🇧 How to play
 
-## Starten
+- **7 prompts** a day, the same for everyone.
+- **25 seconds** to name **one** thing.
+- Obvious answers float, rare ones sink: 🫧 10 · 🐠 25 · 🐬 45 · 🐙 70 · 🦑 100 points.
+- Every point = **15 m**. 700 points = **10,500 m**, the trench floor.
+- Modes: daily dive, unlimited, themed packs, archive, local dive party, stats, share.
 
-Es ist kein Build und kein Server nötig. Einfach `index.html` im Browser öffnen
-oder das Repo über GitHub Pages veröffentlichen.
+---
 
-## Eigene Begriffe hinzufügen
+## Starten / Run
 
-Alle Begriffe stehen in [`data.js`](data.js). Jeder Begriff hat fünf Schichten von häufig (0) bis selten (4):
+Es ist kein Build und kein Server nötig: `index.html` öffnen oder über **GitHub Pages** veröffentlichen
+(Settings → Pages → Branch `main`, `/ (root)`).
+
+No build, no server: open `index.html` or publish via GitHub Pages.
+
+## Begriffe erweitern / Add prompts
+
+- `data.js`: Deutsch (+ Themenpaket `p`)
+- `data-en.js`: English (**gleiche Reihenfolge / same order** as `data.js`)
 
 ```js
-{ q: "Eine Obstsorte", p: "essen", t: [
-  "apfel,banane",                 // Kiesel
-  "erdbeere,birne,orange/apfelsine", // Kupfer  ( "/" = gleichwertige Schreibweisen )
-  "kiwi,ananas,mango",            // Silber
-  "aprikose/marille,feige",       // Gold
-  "quitte,physalis,kaki",         // Diamant
+{ q: "A fruit", t: [
+  "apple,banana",                  // 🫧 everyone says it
+  "strawberry,orange,pear",        // 🐠
+  "kiwi,mango,peach",              // 🐬
+  "apricot,fig,lychee/litchi",     // 🐙  ("/" = same answer, other spelling)
+  "quince,durian,rambutan",        // 🦑 almost nobody
 ]},
 ```
 
-Tippfehler, Ein- und Mehrzahl, Umlaute (ä/ae, ß/ss) und Artikel („ein Okapi“) werden automatisch erkannt.
+Tippfehler, Mehrzahl, ä/ae, ß/ss und Artikel werden automatisch erkannt.
+Typos, plurals and articles are matched automatically.
 
-## Lizenz
+## Lizenz / License
 
-MIT: frei nutzbar, veränderbar und weitergebbar.
+MIT

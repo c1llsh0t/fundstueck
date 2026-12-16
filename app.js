@@ -1,187 +1,288 @@
-/* Fundstück – tägliches Wortschürfen. Kostenlos, ohne Server, Daten nur im Browser. */
+/* Plunge – der tägliche Tauchgang / the daily plunge.
+   Kostenlos, Open Source (MIT). Kein Server, alle Daten bleiben im Browser. */
 (() => {
   "use strict";
 
-  // ---------- Konstanten ----------
-  const PROMPTS = window.FUNDSTUECK_PROMPTS;
-  const PACKS = window.FUNDSTUECK_PACKS;
-  const PER_ROUND = 7;
-  const MAX_TRIES = 3;
-  const EPOCH = "2026-12-01"; // Fundstück Nr. 1
-  const TIERS = [
-    { name: "Kiesel",  icon: "🪨", pts: 1,  share: "🪨" },
-    { name: "Kupfer",  icon: "🟤", pts: 2,  share: "🟤" },
-    { name: "Silber",  icon: "🥈", pts: 4,  share: "⚪" },
-    { name: "Gold",    icon: "🥇", pts: 7,  share: "🟡" },
-    { name: "Diamant", icon: "💎", pts: 10, share: "💎" },
-  ];
-  const MISS = { name: "Taubes Gestein", icon: "🕳️", pts: 0, share: "▪️" };
-  const MAX_SCORE = PER_ROUND * TIERS[4].pts;
-  const RANKS = [
-    [0, "Sandschaufler"], [15, "Kieselsucher"], [25, "Stollengräber"],
-    [35, "Silberschürfer"], [45, "Goldader-Finder"], [55, "Edelsteinjäger"], [65, "Legende der Tiefe"],
-  ];
+  // ================= Daten & Konstanten =================
+  const DE = window.FUNDSTUECK_PROMPTS;
+  const EN = window.PLUNGE_PROMPTS_EN;
+  const PACK_KEYS = Object.keys(window.FUNDSTUECK_PACKS);
+  const PER_DIVE = 7;
+  const SECONDS = 25;
+  const EPOCH = "2026-12-01";          // Tauchgang Nr. 1
+  const POINTS = [10, 25, 45, 70, 100]; // pro Schicht
+  const MAX_SCORE = PER_DIVE * 100;     // 700
+  const M_PER_POINT = 15;               // 700 Punkte = 10 500 m
+  const MAX_DEPTH = MAX_SCORE * M_PER_POINT;
+  const EMOJI = ["🫧", "🐠", "🐬", "🐙", "🦑"];
+  const MISS_EMOJI = "❌";
 
-  // ---------- Hilfsfunktionen ----------
+  const STR = {
+    de: {
+      sub: "der tägliche Tauchgang",
+      rules: `${PER_DIVE} Begriffe · ${SECONDS} Sekunden · seltene Antworten sinken tiefer`,
+      dive: "▼ Abtauchen ▼", resume: "▼ Weitertauchen ▼", seeResult: "Heutigen Tauchgang ansehen",
+      diveNo: "Tauchgang", archive: "Archiv", archiveSub: "Verpasste Tage", packs: "Themenpakete", packsSub: "Nach Thema tauchen",
+      endless: "Endlos", endlessSub: "Ohne Grund", party: "Tauchparty", partySub: "Mehrere Spieler, ein Gerät",
+      stats: "Meine Tauchgänge", settings: "Einstellungen", helpTitle: "Anleitung & FAQ", today: "Heutiger Tauchgang",
+      foot: "Kostenlos & Open Source · keine Werbung · kein Konto",
+      prompt: "Begriff", of: "von", placeholder: "Deine Antwort …", unknown: (w) => `„${w}“ kennen wir hier nicht – schnell, was anderes!`,
+      oneThing: "Nenne eine Sache. Das Offensichtliche treibt oben.", pass: "Passen", end: "Beenden",
+      timeUp: "Zeit abgelaufen", passed: "Gepasst", yours: "Deine Antwort",
+      tiers: ["Treibt oben", "Flach", "Gut getaucht", "Tief", "Abgrund-Fund"], missTier: "Nichts gefunden",
+      next: "Weiter abtauchen ▼", toResult: "Auftauchen & Ergebnis", layers: ["Oberfläche", "Mittelwasser", "Abgrund"],
+      points: "Punkte", depth: "Tiefe", score: "Punkte",
+      share: "📋 Teilen", copied: "Kopiert!", again: "Nochmal", toArchive: "Zum Archiv", endlessOn: "♾️ Endlos weiter",
+      tomorrow: "Neuer Tauchgang in", notPlayed: "Noch nicht getaucht",
+      packsIntro: "Sieben zufällige Begriffe aus einem Thema.", archiveIntro: "Jeder Tauchgang bleibt spielbar.",
+      played: "Tauchgänge", streak: "Tage am Stück", best: "Tiefster", avg: "Durchschnitt", finds: "Alle Funde",
+      endlessBest: "Endlos-Bestschnitt pro Begriff", lang: "Sprache", reset: "Alle Daten löschen", resetBtn: "Löschen",
+      resetQ: "Wirklich alle Ergebnisse löschen?", deleted: "Gelöscht", privacy: "Alles wird nur in deinem Browser gespeichert. Kein Konto, keine Werbung, kein Tracking.",
+      partyIntro: "Alle spielen dieselben sieben Begriffe nacheinander auf diesem Gerät. Wer kommt am tiefsten?",
+      player: "Spieler", addPlayer: "+ Spieler", start: "Party starten", handTo: (n) => `Gib das Gerät an ${n}`,
+      ready: "Bereit – abtauchen!", leaderboard: "Rangliste", newParty: "Neue Party", needTwo: "Mindestens 2 Namen eingeben",
+      endlessTitle: "Endlos", dailyTitle: (n) => `Tauchgang #${n}`,
+      help: [
+        ["Wie funktioniert's?", `Jeden Tag gibt es ${PER_DIVE} Begriffe – für alle gleich. Du hast ${SECONDS} Sekunden, um eine passende Sache zu nennen.`],
+        ["Wie wird gezählt?", `Häufige Antworten bringen wenig, seltene viel: ${POINTS.join(" / ")} Punkte. Jeder Punkt lässt dich ${M_PER_POINT} m sinken. ${MAX_SCORE} Punkte = ${MAX_DEPTH.toLocaleString("de-CH")} m, der Grabenboden.`],
+        ["Was, wenn meine Antwort nicht erkannt wird?", "Einfach schnell etwas anderes eintippen, solange die Zeit läuft. Tippfehler, Mehrzahl und ä/ae werden erkannt."],
+        ["Kann ich nochmal tauchen?", "Ein Tauchgang pro Tag. Für mehr gibt's Endlos, Themenpakete und das Archiv."],
+        ["Kostet das was?", "Nein. Plunge ist komplett kostenlos und Open Source (MIT-Lizenz)."],
+      ],
+      ranks: ["Planschbecken", "Schnorchler", "Sporttaucher", "Tiefseetaucher", "U-Boot-Kapitän", "Grabenforscher", "Legende der Tiefe"],
+      zones: ["Oberfläche", "Dämmerzone", "Mitternachtszone", "Abyssal", "Hadal", "Grabenboden"],
+      facts: [
+        [40, "Rotes Licht ist hier fast vollständig verschluckt"],
+        [200, "DÄMMERZONE – zu dunkel, damit Pflanzen wachsen"],
+        [500, "Wasserdruck: rund 50-mal so stark wie an der Oberfläche"],
+        [830, "Der Burj Khalifa wäre hier komplett unter Wasser"],
+        [1000, "MITTERNACHTSZONE – kein Sonnenlicht mehr"],
+        [2000, "Viele Tiere leuchten hier selbst (Biolumineszenz)"],
+        [3000, "Das Wasser hat nur noch etwa 2–4 °C"],
+        [3700, "Durchschnittliche Tiefe der Weltmeere"],
+        [4000, "ABYSSAL – die weite Tiefseeebene"],
+        [6000, "HADAL – nur noch in Tiefseegräben"],
+        [8849, "Der Mount Everest wäre hier ganz versunken"],
+        [10500, "GRABENBODEN – perfekter Tauchgang!"],
+      ],
+    },
+    en: {
+      sub: "the daily plunge",
+      rules: `${PER_DIVE} prompts · ${SECONDS} seconds · rare answers sink deeper`,
+      dive: "▼ Start the plunge ▼", resume: "▼ Keep diving ▼", seeResult: "See today's dive",
+      diveNo: "Dive", archive: "Archive", archiveSub: "Missed days", packs: "Themed packs", packsSub: "Dive by topic",
+      endless: "Unlimited", endlessSub: "Bottomless", party: "Dive party", partySub: "Several players, one device",
+      stats: "My dives", settings: "Settings", helpTitle: "How to play & FAQ", today: "Today's dive",
+      foot: "Free & open source · no ads · no account",
+      prompt: "Prompt", of: "of", placeholder: "Your answer …", unknown: (w) => `We don't know "${w}" – quick, try another!`,
+      oneThing: "Name one thing. The obvious floats.", pass: "Pass", end: "End",
+      timeUp: "Time's up", passed: "Passed", yours: "Your answer",
+      tiers: ["Floats", "Shallow", "Good dive", "Deep", "Abyss find"], missTier: "Nothing found",
+      next: "Dive deeper ▼", toResult: "Surface & results", layers: ["Surface", "Midwater", "Abyss"],
+      points: "points", depth: "Depth", score: "Score",
+      share: "📋 Share", copied: "Copied!", again: "Again", toArchive: "To the archive", endlessOn: "♾️ Keep going",
+      tomorrow: "New dive in", notPlayed: "Not dived yet",
+      packsIntro: "Seven random prompts from one topic.", archiveIntro: "Every dive stays playable.",
+      played: "Dives", streak: "Day streak", best: "Deepest", avg: "Average", finds: "All finds",
+      endlessBest: "Unlimited best average per prompt", lang: "Language", reset: "Delete all data", resetBtn: "Delete",
+      resetQ: "Really delete all results?", deleted: "Deleted", privacy: "Everything is stored only in your browser. No account, no ads, no tracking.",
+      partyIntro: "Everyone plays the same seven prompts in turn on this device. Who sinks deepest?",
+      player: "Player", addPlayer: "+ Player", start: "Start party", handTo: (n) => `Pass the device to ${n}`,
+      ready: "Ready – dive!", leaderboard: "Leaderboard", newParty: "New party", needTwo: "Enter at least 2 names",
+      endlessTitle: "Unlimited", dailyTitle: (n) => `Dive #${n}`,
+      help: [
+        ["How does it work?", `Every day there are ${PER_DIVE} prompts – the same for everyone. You have ${SECONDS} seconds to name one thing that fits.`],
+        ["How is it scored?", `Common answers score little, rare ones a lot: ${POINTS.join(" / ")} points. Every point sinks you ${M_PER_POINT} m. ${MAX_SCORE} points = ${MAX_DEPTH.toLocaleString("en")} m, the trench floor.`],
+        ["What if my answer isn't recognised?", "Just type something else while the clock runs. Typos and plurals are recognised."],
+        ["Can I dive again?", "One dive per day. For more, try Unlimited, themed packs and the archive."],
+        ["Does it cost anything?", "No. Plunge is completely free and open source (MIT licence)."],
+      ],
+      ranks: ["Paddling pool", "Snorkeller", "Sport diver", "Deep-sea diver", "Sub captain", "Trench explorer", "Legend of the deep"],
+      zones: ["Surface", "Twilight zone", "Midnight zone", "Abyssal zone", "Hadal zone", "Trench floor"],
+      facts: [
+        [40, "Red light is almost completely absorbed by now"],
+        [200, "TWILIGHT ZONE – too dark for plants to grow"],
+        [500, "Water pressure: about 50 times the surface"],
+        [830, "The Burj Khalifa would be fully underwater here"],
+        [1000, "MIDNIGHT ZONE – no more sunlight"],
+        [2000, "Many animals make their own light here"],
+        [3000, "The water is only about 2–4 °C"],
+        [3700, "Average depth of the world's oceans"],
+        [4000, "ABYSSAL ZONE – the vast deep-sea plain"],
+        [6000, "HADAL ZONE – only found in ocean trenches"],
+        [8849, "Mount Everest would be completely submerged"],
+        [10500, "TRENCH FLOOR – a perfect dive!"],
+      ],
+    },
+  };
+  const ZONE_START = [0, 200, 1000, 4000, 6000, 10500];
+
+  // ================= Speicher =================
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("plunge:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("plunge:" + k, JSON.stringify(v)); } catch { /* privat */ } },
+    del(k) { try { localStorage.removeItem("plunge:" + k); } catch { /* */ } },
+  };
+  let lang = store.get("lang", (navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en");
+  const S = () => STR[lang];
+  const PROMPTS = () => (lang === "en" ? EN : DE);
+
+  // ================= Hilfen =================
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
-  function norm(s) {
-    return s.toLowerCase().trim()
-      .replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
-      .normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/^(der|die|das|ein|eine|einen|the|a|an)\s+/, "")
-      .replace(/[^a-z0-9]/g, "");
-  }
-
-  function lev(a, b, max) {
-    if (Math.abs(a.length - b.length) > max) return max + 1;
-    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      const cur = [i];
-      let rowMin = i;
-      for (let j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-        rowMin = Math.min(rowMin, cur[j]);
-      }
-      if (rowMin > max) return max + 1;
-      prev = cur;
-    }
-    return prev[b.length];
-  }
-
-  function hash(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-  function rng(seed) {
-    let a = seed >>> 0;
-    return () => {
-      a |= 0; a = (a + 0x6d2b79f5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  function shuffled(arr, rand) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    return a;
-  }
-
-  // Datum (lokal)
+  const fmtM = (m) => Math.round(m).toLocaleString(lang === "de" ? "de-CH" : "en") + " m";
   const pad = (n) => String(n).padStart(2, "0");
   const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parseYmd = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const today = () => ymd(new Date());
   const dayNo = (s) => Math.round((parseYmd(s) - parseYmd(EPOCH)) / 86400000) + 1;
   const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
-  const fmtDate = (s) => parseYmd(s).toLocaleDateString("de-CH", { weekday: "short", day: "numeric", month: "long" });
+  const fmtDate = (s) => parseYmd(s).toLocaleDateString(lang === "de" ? "de-CH" : "en-GB", { weekday: "short", day: "numeric", month: "short" });
 
-  // ---------- Index der Antworten ----------
-  const INDEX = PROMPTS.map((p) => {
-    const map = new Map();
-    const groups = [];
-    p.t.forEach((line, tier) => {
+  function norm(s) {
+    return s.toLowerCase().trim()
+      .replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/^(der|die|das|ein|eine|einen|the|a|an|some)\s+/, "")
+      .replace(/[^a-z0-9]/g, "");
+  }
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let rowMin = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < rowMin) rowMin = cur[j];
+      }
+      if (rowMin > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function shuffled(arr, rand) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  // ================= Antwort-Index =================
+  const INDEX = { de: [], en: [] };
+  function index(pi) {
+    if (INDEX[lang][pi]) return INDEX[lang][pi];
+    const map = new Map(); const groups = [];
+    PROMPTS()[pi].t.forEach((line, tier) => {
       line.split(",").map((x) => x.trim()).filter(Boolean).forEach((group) => {
         const variants = group.split("/").map((v) => v.trim()).filter(Boolean);
-        const entry = { tier, label: cap(variants[0]) };
-        let isNew = false;
-        variants.forEach((v) => {
-          const k = norm(v);
-          if (k && !map.has(k)) { map.set(k, entry); isNew = true; }
-        });
+        const entry = { tier, label: cap(variants[0]) }; let isNew = false;
+        variants.forEach((v) => { const k = norm(v); if (k && !map.has(k)) { map.set(k, entry); isNew = true; } });
         if (isNew) groups.push(entry);
       });
     });
-    return { map, groups, keys: [...map.keys()] };
-  });
-
+    return (INDEX[lang][pi] = { map, groups, keys: [...map.keys()] });
+  }
   function lookup(pi, input) {
-    const { map, keys } = INDEX[pi];
+    const { map, keys } = index(pi);
     const k = norm(input);
     if (k.length < 2) return null;
     if (map.has(k)) return map.get(k);
-    // Einzahl/Mehrzahl
-    for (const suf of ["n", "en", "e", "s", "er", "nen"]) {
+    for (const suf of ["s", "es", "n", "en", "e", "er", "nen", "ies"]) {
       if (map.has(k + suf)) return map.get(k + suf);
       if (k.endsWith(suf) && map.has(k.slice(0, -suf.length))) return map.get(k.slice(0, -suf.length));
     }
-    // Tippfehler
+    if (k.endsWith("ies") && map.has(k.slice(0, -3) + "y")) return map.get(k.slice(0, -3) + "y");
     const max = k.length >= 9 ? 2 : k.length >= 5 ? 1 : 0;
     if (!max) return null;
     let best = null, bestD = max + 1;
-    for (const key of keys) {
-      const d = lev(k, key, max);
-      if (d < bestD) { bestD = d; best = key; }
-    }
+    for (const key of keys) { const d = lev(k, key, max); if (d < bestD) { bestD = d; best = key; } }
     return best ? map.get(best) : null;
   }
 
-  // ---------- Speicher ----------
-  const store = {
-    get(k, def) { try { const v = localStorage.getItem("fundstueck:" + k); return v ? JSON.parse(v) : def; } catch { return def; } },
-    set(k, v) { try { localStorage.setItem("fundstueck:" + k, JSON.stringify(v)); } catch { /* privat-modus */ } },
-  };
+  // ================= Tiefe =================
+  const depthOf = (score) => score * M_PER_POINT;
+  const zoneOf = (m) => { let z = 0; ZONE_START.forEach((s, i) => { if (m >= s) z = i; }); return S().zones[z]; };
+  const rankOf = (score, max = MAX_SCORE) => { const r = S().ranks; return r[Math.min(r.length - 1, Math.floor((score / max) * r.length))]; };
+  const sumScore = (answers) => answers.reduce((s, a) => s + (a.tier < 0 ? 0 : POINTS[a.tier]), 0);
+
+  function setSea(m) {
+    const sea = $("#sea");
+    if (m == null) { sea.classList.add("surface"); sea.style.cssText = ""; return; }
+    sea.classList.remove("surface");
+    const f = Math.min(1, m / MAX_DEPTH);
+    const l1 = 42 - 38 * Math.pow(f, 0.6), l2 = 26 - 24 * Math.pow(f, 0.5);
+    const h = 200 + 25 * f;
+    sea.style.setProperty("--sea-top", `hsl(${h} 70% ${l1}%)`);
+    sea.style.setProperty("--sea-bot", `hsl(${h + 10} 70% ${Math.max(2, l2)}%)`);
+  }
+  function setGauge(m) {
+    const g = $("#gauge");
+    if (m == null) { g.classList.remove("show"); return; }
+    g.classList.add("show");
+    const p = Math.min(100, (m / MAX_DEPTH) * 100);
+    $("#gaugeFill").style.height = p + "%";
+    $("#gaugeDiver").style.top = p + "%";
+  }
+
+  // ================= Ergebnisse =================
   const results = () => store.get("results", {});
   function saveResult(key, data) { const r = results(); r[key] = data; store.set("results", r); }
   function countFinds(answers) {
     const f = store.get("finds", [0, 0, 0, 0, 0, 0]);
-    answers.forEach((a) => { f[a.tier < 0 ? 5 : a.tier]++; });
+    answers.forEach((a) => f[a.tier < 0 ? 5 : a.tier]++);
     store.set("finds", f);
   }
 
-  // ---------- Runden ----------
-  function dailyPrompts(date) {
-    const idx = PROMPTS.map((_, i) => i);
-    return shuffled(idx, rng(hash("fundstueck-" + date))).slice(0, PER_ROUND);
-  }
-  function packPrompts(pack) {
-    const idx = PROMPTS.map((p, i) => (p.p === pack ? i : -1)).filter((i) => i >= 0);
-    return shuffled(idx, Math.random).slice(0, PER_ROUND);
-  }
+  // ================= Runden =================
+  const dailyPrompts = (date) => shuffled(DE.map((_, i) => i), rng(hash("plunge-" + date))).slice(0, PER_DIVE);
+  const packPrompts = (pack) => shuffled(DE.map((p, i) => (p.p === pack ? i : -1)).filter((i) => i >= 0), Math.random).slice(0, PER_DIVE);
+  const randomPrompts = (n) => shuffled(DE.map((_, i) => i), Math.random).slice(0, n);
 
-  let run = null;  // { mode, key, title, prompts, i, answers, tries, wrong, phase }
+  let run = null;
+  let timer = null;
 
-  function startRun(mode, key, title, prompts) {
-    const saved = key ? results()[key] : null;
-    if (saved && saved.done) { run = { mode, key, title, ...saved }; return render("summary"); }
-    run = saved && !saved.done
-      ? { mode, key, title, ...saved, tries: 0, wrong: [], phase: "ask" }
-      : { mode, key, title, prompts, i: 0, answers: [], tries: 0, wrong: [], phase: "ask" };
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function startDaily(date = today()) {
+    const key = "day:" + date;
+    const saved = results()[key];
+    run = { mode: date === today() ? "daily" : "archive", key, date, prompts: dailyPrompts(date), i: 0, answers: [], phase: "ask" };
+    if (saved) { run.i = saved.answers.length; run.answers = saved.answers; if (saved.done) { run.done = true; run.score = saved.score; return render("summary"); } }
     render("play");
   }
+  function startPack(k) { run = { mode: "pack", pack: k, prompts: packPrompts(k), i: 0, answers: [], phase: "ask" }; render("play"); }
+  let recent = [];
+  function nextEndless() {
+    let i, guard = 0;
+    do { i = Math.floor(Math.random() * DE.length); } while (recent.includes(i) && ++guard < 200);
+    recent.push(i); if (recent.length > 20) recent.shift();
+    return i;
+  }
+  function startEndless() { recent = []; run = { mode: "endless", prompts: [nextEndless()], i: 0, answers: [], phase: "ask" }; render("play"); }
+  function startParty(names) {
+    const prompts = randomPrompts(PER_DIVE);
+    run = { mode: "party", prompts, players: names.map((n) => ({ name: n, answers: [] })), p: 0, i: 0, answers: [], phase: "handover" };
+    render("play");
+  }
+
+  function title() {
+    const s = S();
+    if (run.mode === "daily" || run.mode === "archive") return s.dailyTitle(dayNo(run.date));
+    if (run.mode === "pack") return lang === "de" ? window.FUNDSTUECK_PACKS[run.pack] : PACK_EN[run.pack];
+    if (run.mode === "endless") return s.endlessTitle;
+    return `${s.party} · ${run.players[run.p].name}`;
+  }
+  const PACK_EN = { essen: "Food & drink", tiere: "Animals", natur: "Nature & world", alltag: "Everyday life", freizeit: "Sport & leisure", wissen: "Knowledge & culture" };
 
   function persist() {
     if (!run.key) return;
-    const { prompts, i, answers, done, score } = run;
-    saveResult(run.key, { prompts, i, answers, done: !!done, score: score || 0 });
+    saveResult(run.key, { answers: run.answers, done: !!run.done, score: run.score || 0 });
   }
 
-  function submitAnswer(text) {
-    const pi = run.prompts[run.i];
-    const hit = lookup(pi, text);
-    if (hit) {
-      run.answers.push({ input: text.trim(), label: hit.label, tier: hit.tier });
-      run.phase = "reveal";
-    } else {
-      run.tries++;
-      run.wrong.push(text.trim());
-      if (run.tries >= MAX_TRIES) {
-        run.answers.push({ input: text.trim(), label: null, tier: -1 });
-        run.phase = "reveal";
-      } else {
-        return render("play", { shake: true });
-      }
-    }
-    persist();
-    render("play");
-  }
-
-  function skip() {
-    run.answers.push({ input: "", label: null, tier: -1 });
+  function answer(entry, input) {
+    stopTimer();
+    run.answers.push(entry ? { input, label: entry.label, tier: entry.tier } : { input, label: null, tier: -1 });
     run.phase = "reveal";
     persist();
     render("play");
@@ -189,328 +290,362 @@
 
   function next() {
     run.i++;
-    run.tries = 0; run.wrong = [];
-    if (run.mode === "endless") {
-      run.prompts.push(nextEndlessPrompt());
-      run.phase = "ask";
-      return render("play");
+    if (run.mode === "endless") { run.prompts.push(nextEndless()); run.phase = "ask"; return render("play"); }
+    if (run.i >= run.prompts.length) {
+      if (run.mode === "party") {
+        run.players[run.p].answers = run.answers;
+        if (run.p < run.players.length - 1) { run.p++; run.i = 0; run.answers = []; run.phase = "handover"; return render("play"); }
+        run.players.forEach((pl) => countFinds(pl.answers));
+        return render("party-result");
+      }
+      return finish();
     }
-    if (run.i >= run.prompts.length) return finish();
     run.phase = "ask";
-    persist();
     render("play");
   }
 
   function finish() {
+    stopTimer();
     run.done = true;
-    run.score = run.answers.reduce((s, a) => s + (a.tier < 0 ? 0 : TIERS[a.tier].pts), 0);
+    run.score = sumScore(run.answers);
     persist();
     countFinds(run.answers);
-    if (run.mode === "endless") {
-      const best = store.get("endlessBest", 0);
-      if (run.answers.length >= 5) {
-        const avg = run.score / run.answers.length;
-        if (avg > best) store.set("endlessBest", Math.round(avg * 10) / 10);
-      }
+    if (run.mode === "endless" && run.answers.length >= 5) {
+      const avg = Math.round((run.score / run.answers.length) * 10) / 10;
+      if (avg > store.get("endlessBest", 0)) store.set("endlessBest", avg);
     }
     render("summary");
   }
 
-  let endlessRecent = [];
-  function nextEndlessPrompt() {
-    let i;
-    do { i = Math.floor(Math.random() * PROMPTS.length); } while (endlessRecent.includes(i) && endlessRecent.length < PROMPTS.length);
-    endlessRecent.push(i);
-    if (endlessRecent.length > Math.min(15, PROMPTS.length - 1)) endlessRecent.shift();
-    return i;
-  }
-
-  // ---------- Darstellung ----------
+  // ================= Ansichten =================
   const app = $("#app");
-  let current = "home";
 
-  function render(view, opts = {}) {
-    current = view;
+  function render(view) {
+    stopTimer();
     closeDrawer();
-    const fn = VIEWS[view] || VIEWS.home;
-    app.innerHTML = fn(opts);
-    const bind = BIND[view];
-    if (bind) bind(opts);
+    document.documentElement.lang = lang;
+    $("#langBtn").textContent = lang.toUpperCase();
+    buildDrawer();
+    app.innerHTML = VIEWS[view]();
+    (BIND[view] || (() => {}))();
+    const ingame = view === "play" || view === "summary";
+    if (view === "home") { setSea(null); setGauge(null); }
+    else if (!ingame) { setSea(800); setGauge(null); }
     window.scrollTo({ top: 0 });
   }
 
-  function rankFor(score, max = MAX_SCORE) {
-    const scaled = (score / max) * MAX_SCORE;
-    let r = RANKS[0][1];
-    for (const [min, name] of RANKS) if (scaled >= min) r = name;
-    return r;
-  }
-
-  function tierOf(a) { return a.tier < 0 ? MISS : TIERS[a.tier]; }
-
-  function strata(pi) {
-    const g = INDEX[pi].groups;
-    return `<div class="strata">${[0, 2, 4].map((t) => {
-      const words = g.filter((x) => x.tier === t).slice(0, 6).map((x) => x.label);
-      return words.length ? `<div><b class="tier-${t}">${TIERS[t].icon} ${TIERS[t].name}</b><span>${esc(words.join(", "))}${t === 4 ? " …" : ""}</span></div>` : "";
+  function layerList(pi) {
+    const g = index(pi).groups; const s = S();
+    return `<div class="layers">${[[0, 0], [2, 1], [4, 2]].map(([t, li]) => {
+      const w = g.filter((x) => x.tier === t).slice(0, 5).map((x) => x.label);
+      return w.length ? `<div><b class="tier-${t}">${EMOJI[t]} ${s.layers[li]}</b><span>${esc(w.join(", "))}${t === 4 ? " …" : ""}</span></div>` : "";
     }).join("")}</div>`;
   }
 
   const VIEWS = {
     home() {
-      const d = today();
-      const r = results()["day:" + d];
-      const status = r && r.done
-        ? `<p class="muted">Heute geschürft: <b>${r.score}/${MAX_SCORE}</b> · ${rankFor(r.score)}</p>
-           <button class="btn" data-go="daily">Ergebnis ansehen</button>`
-        : r ? `<button class="btn" data-go="daily">Schicht fortsetzen (${r.i}/${PER_ROUND})</button>`
-        : `<button class="btn" data-go="daily">⛏️ Heutige Schicht starten</button>`;
+      const s = S(); const d = today(); const r = results()["day:" + d];
+      const main = r && r.done ? `<button class="btn daily-btn" data-act="daily">${s.seeResult} · ${fmtM(depthOf(r.score))}</button>`
+        : r && r.answers.length ? `<button class="btn daily-btn" data-act="daily">${s.resume}</button>`
+        : `<button class="btn daily-btn" data-act="daily">${s.dive}</button>`;
       return `
         <section class="hero">
-          <span class="gem">💎</span>
-          <h1>Fundstück Nr. ${dayNo(d)}</h1>
-          <p class="tag">${fmtDate(d)} · sieben Begriffe, für alle gleich.<br>Das Naheliegende ist Kiesel. Das Seltene ist Diamant.</p>
-          ${status}
+          <h1>PLUNGE</h1>
+          <p class="sub">${s.sub}</p>
+          <p class="rules">${s.rules}</p>
         </section>
-        <div class="card">
-          <b>So geht's</b>
-          <p class="muted" style="margin:.4em 0 0">Zu jedem Begriff gibst du <b>eine</b> passende Antwort. Je weniger Leute darauf kommen würden, desto wertvoller dein Fund:</p>
-          <p style="margin:.6em 0 0">${TIERS.map((t, i) => `<span class="tier-${i}">${t.icon} ${t.name} ${t.pts}</span>`).join(" · ")}</p>
-        </div>
-        <div class="grid">
-          <button class="tile" data-go="endless"><b>♾️ Endlos</b><small>Schürfen ohne Ende</small></button>
-          <button class="tile" data-go="packs"><b>🎒 Themen</b><small>${Object.keys(PACKS).length} Pakete</small></button>
-          <button class="tile" data-go="archive"><b>🗓️ Archiv</b><small>Verpasste Tage</small></button>
-          <button class="tile" data-go="stats"><b>📊 Funde</b><small>Deine Statistik</small></button>
+        <div class="home-actions">
+          ${main}
+          <p class="dive-no center">${s.diveNo.toUpperCase()} #${dayNo(d)} · ${fmtDate(d)}</p>
+          <div class="mini-links">
+            <button data-act="party">🐡 <b>${s.party}</b><small>${s.partySub}</small></button>
+            <button data-act="endless">♾️ <b>${s.endless}</b><small>${s.endlessSub}</small></button>
+            <button data-view="packs">🎒 <b>${s.packs}</b><small>${s.packsSub}</small></button>
+            <button data-view="archive">⟲ <b>${s.archive}</b><small>${s.archiveSub}</small></button>
+          </div>
         </div>`;
     },
 
-    play(opts) {
+    play() {
+      const s = S();
+      const score = sumScore(run.answers);
+      const depth = depthOf(score);
+      if (run.phase === "handover") {
+        setSea(0); setGauge(0);
+        return `<div class="card center" style="margin-top:18vh">
+          <p class="prompt-label">${s.party}</p>
+          <h1>${esc(s.handTo(run.players[run.p].name))}</h1>
+          <p class="muted">${s.player} ${run.p + 1} ${s.of} ${run.players.length}</p>
+          <button class="btn block" id="readyBtn">${s.ready}</button></div>`;
+      }
+      setSea(depth); setGauge(depth);
       const pi = run.prompts[run.i];
-      const p = PROMPTS[pi];
-      const prog = run.mode === "endless"
-        ? `<p class="center muted">Endlos · Begriff ${run.i + 1} · ${run.answers.reduce((s, a) => s + tierOf(a).pts, 0)} Punkte</p>`
-        : `<div class="progress">${run.prompts.map((_, k) => `<i class="${k < run.i ? "done" : k === run.i ? "now" : ""}"></i>`).join("")}</div>`;
+      const p = PROMPTS()[pi];
+      const hud = `
+        <div class="hud">
+          <div><div class="depth" id="depthNum">${fmtM(depth)}</div><div class="zone">${zoneOf(depth)}</div></div>
+          <div class="score"><small class="muted">${s.score}</small><b>${score}</b></div>
+        </div>
+        ${run.mode === "endless" ? "" : `<div class="dots">${run.prompts.map((_, k) => `<i class="${k < run.i || (k === run.i && run.phase === "reveal") ? "done" : k === run.i ? "now" : ""}"></i>`).join("")}</div>`}`;
 
       if (run.phase === "reveal") {
         const a = run.answers[run.answers.length - 1];
-        const t = tierOf(a);
-        const cls = a.tier < 0 ? "tier-x" : "tier-" + a.tier;
+        const prev = depthOf(score - (a.tier < 0 ? 0 : POINTS[a.tier]));
+        const crossed = s.facts.filter(([m]) => m > prev && m <= depth);
         const last = run.mode !== "endless" && run.i === run.prompts.length - 1;
-        return `
-          ${prog}
-          <p class="prompt-label center">${esc(run.title)}</p>
-          <p class="prompt center">${esc(p.q)}</p>
+        return `${hud.replace(`id="depthNum">${fmtM(depth)}`, `id="depthNum" data-from="${prev}" data-to="${depth}">${fmtM(prev)}`)}
+          <p class="prompt-label">${esc(title())}</p>
+          <p class="prompt">${esc(p.q)}</p>
           <div class="card reveal">
-            <span class="find">${t.icon}</span>
-            <div class="tier-name ${cls}">${t.name}</div>
-            <div class="your">${a.label ? `Deine Antwort: <b>${esc(a.label)}</b>` : a.input ? "Keine passende Antwort gefunden." : "Übersprungen."}</div>
-            <div class="pts">+${t.pts} Punkte</div>
-            ${strata(pi)}
+            <span class="emoji">${a.tier < 0 ? MISS_EMOJI : EMOJI[a.tier]}</span>
+            <div class="tier ${a.tier < 0 ? "tier-x" : "tier-" + a.tier}">${a.tier < 0 ? s.missTier : s.tiers[a.tier]}</div>
+            <div class="muted">${a.label ? `${s.yours}: <b style="color:var(--text)">${esc(a.label)}</b>` : a.input === "⏱" ? s.timeUp : s.passed}</div>
+            <div class="pts">+${a.tier < 0 ? 0 : POINTS[a.tier]} ${s.points} · ▼ ${fmtM(depth - prev)}</div>
+            ${crossed.length ? `<ul class="facts">${crossed.map(([m, t]) => `<li><b>${fmtM(m)}</b> · ${esc(t)}</li>`).join("")}</ul>` : ""}
+            ${layerList(pi)}
           </div>
-          <button class="btn block" id="nextBtn">${last ? "Ergebnis ansehen" : "Weiter graben ⛏️"}</button>
-          ${run.mode === "endless" ? `<p class="center"><button class="skip" id="endBtn">Endlos-Runde beenden</button></p>` : ""}`;
+          <button class="btn block" id="nextBtn">${last ? s.toResult : s.next}</button>
+          ${run.mode === "endless" ? `<p class="center"><button class="linkish" id="endBtn">${s.end}</button></p>` : ""}`;
       }
 
-      const left = MAX_TRIES - run.tries;
-      return `
-        ${prog}
-        <p class="prompt-label center">${esc(run.title)} · Begriff ${run.i + 1}${run.mode === "endless" ? "" : " von " + run.prompts.length}</p>
-        <p class="prompt center">${esc(p.q)}</p>
-        <form class="answer-form ${opts.shake ? "shake" : ""}" id="answerForm" autocomplete="off">
-          <input id="answer" placeholder="Deine Antwort …" maxlength="40" autocapitalize="off" spellcheck="false" aria-label="Antwort">
-          <button class="btn" type="submit">⛏️</button>
+      return `${hud}
+        <p class="prompt-label">${esc(title())} · ${s.prompt} ${run.i + 1}${run.mode === "endless" ? "" : ` ${s.of} ${run.prompts.length}`}</p>
+        <p class="prompt">${esc(p.q)}</p>
+        <div class="timer" id="timer"><div id="timerBar"></div></div>
+        <form class="answer-form" id="answerForm" autocomplete="off">
+          <input id="answer" placeholder="${s.placeholder}" maxlength="40" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+          <button class="btn" type="submit">▼</button>
         </form>
-        <div class="tries">${run.wrong.length ? `<span class="bad">„${esc(run.wrong[run.wrong.length - 1])}“ kennen wir hier nicht.</span> Noch ${left} ${left === 1 ? "Versuch" : "Versuche"}.` : "Eine Antwort. Denk ums Eck."}</div>
-        <p class="center"><button class="skip" id="skipBtn">Passen</button>${run.mode === "endless" && run.answers.length ? ` · <button class="skip" id="endBtn">Beenden</button>` : ""}</p>`;
+        <div class="hint" id="hint">${s.oneThing} <span class="timer-num" id="timerNum">${SECONDS}</span></div>
+        <p class="center"><button class="linkish" id="passBtn">${s.pass}</button>${run.mode === "endless" && run.answers.length ? ` · <button class="linkish" id="endBtn">${s.end}</button>` : ""}</p>`;
     },
 
     summary() {
-      const max = run.answers.length * TIERS[4].pts || MAX_SCORE;
-      const isDaily = run.mode === "daily";
+      const s = S();
+      const n = run.answers.length;
+      const max = Math.max(1, n) * 100;
+      const depth = depthOf(run.score);
+      setSea(depth); setGauge(depth);
+      const isDay = run.mode === "daily" || run.mode === "archive";
       return `
-        <p class="prompt-label center">${esc(run.title)}</p>
-        <div class="score-big">${run.score}<small style="font-size:1.2rem;color:var(--muted)"> / ${max}</small></div>
-        <div class="rank">${rankFor(run.score, max)}</div>
-        <p class="center" style="font-size:1.6rem;letter-spacing:4px">${run.answers.map((a) => tierOf(a).share).join("")}</p>
-        <ul class="summary-list">${run.answers.map((a, k) => {
-          const t = tierOf(a);
-          return `<li><div><div class="q">${esc(PROMPTS[run.prompts[k]].q)}</div><div>${a.label ? esc(a.label) : "—"}</div></div>
-                  <div class="a ${a.tier < 0 ? "tier-x" : "tier-" + a.tier}">${t.icon} ${t.name}</div></li>`;
-        }).join("")}</ul>
+        <p class="prompt-label center" style="margin-top:4vh">${esc(title())}</p>
+        <div class="final-depth">${fmtM(depth)}</div>
+        <div class="final-zone">${zoneOf(depth)}</div>
+        <p class="final-score">${run.score} / ${max} ${s.points} · <b>${rankOf(run.score, max)}</b></p>
+        <div class="share-row">${run.answers.map((a) => (a.tier < 0 ? MISS_EMOJI : EMOJI[a.tier])).join("")}</div>
+        <ul class="summary-list card">${run.answers.map((a, k) => `
+          <li><div><div class="q">${esc(PROMPTS()[run.prompts[k]].q)}</div><div>${a.label ? esc(a.label) : "—"}</div></div>
+          <div class="a ${a.tier < 0 ? "tier-x" : "tier-" + a.tier}">${a.tier < 0 ? MISS_EMOJI + " 0" : EMOJI[a.tier] + " " + POINTS[a.tier]}</div></li>`).join("")}</ul>
         <div class="row">
-          <button class="btn" id="shareBtn" style="flex:1">📋 Ergebnis teilen</button>
-          ${isDaily ? `<button class="btn ghost" data-go="endless" style="flex:1">♾️ Endlos weiter</button>`
-            : run.mode === "archive" ? `<button class="btn ghost" data-go="archive" style="flex:1">🗓️ Zum Archiv</button>`
-            : `<button class="btn ghost" id="againBtn" style="flex:1">Nochmal</button>`}
+          <button class="btn" id="shareBtn">${s.share}</button>
+          ${run.mode === "daily" ? `<button class="btn ghost" data-act="endless">${s.endlessOn}</button>`
+            : run.mode === "archive" ? `<button class="btn ghost" data-view="archive">${s.toArchive}</button>`
+            : `<button class="btn ghost" id="againBtn">${s.again}</button>`}
         </div>
-        ${isDaily ? `<p class="center muted" style="margin-top:22px">Morgen gibt's neue Begriffe. ⏳ <span id="countdown"></span></p>` : ""}`;
+        ${isDay && run.mode === "daily" ? `<p class="center muted" style="margin-top:20px">${s.tomorrow} <b id="countdown"></b></p>` : ""}`;
     },
 
     packs() {
-      return `<h1>Themenpakete</h1><p class="muted">Sieben zufällige Begriffe aus einem Thema.</p>
-        <div class="grid">${Object.entries(PACKS).map(([k, name]) => {
-          const n = PROMPTS.filter((p) => p.p === k).length;
-          return `<button class="tile" data-pack="${k}"><b>${esc(name)}</b><small>${n} Begriffe</small></button>`;
-        }).join("")}</div>`;
+      const s = S();
+      return `<h1>${s.packs}</h1><p class="muted">${s.packsIntro}</p><div class="grid">${PACK_KEYS.map((k) => {
+        const n = DE.filter((p) => p.p === k).length;
+        return `<button class="tile" data-pack="${k}"><b>${esc(lang === "de" ? window.FUNDSTUECK_PACKS[k] : PACK_EN[k])}</b><small>${n}</small></button>`;
+      }).join("")}</div>`;
     },
 
     archive() {
-      const r = results();
-      const t = today();
-      const items = [];
-      for (let d = t; d >= EPOCH && items.length < 60; d = addDays(d, -1)) items.push(d);
-      return `<h1>Archiv</h1><p class="muted">Jede Tagesschicht bleibt spielbar.</p>
-        <div class="grid">${items.map((d) => {
-          const x = r["day:" + d];
-          const st = x && x.done ? `✅ ${x.score}/${MAX_SCORE}` : x ? `⏸️ ${x.i}/${PER_ROUND}` : "Noch nicht gespielt";
-          return `<button class="tile" data-day="${d}"><b>Nr. ${dayNo(d)}</b><small>${fmtDate(d)}<br>${st}</small></button>`;
-        }).join("")}</div>`;
+      const s = S(); const r = results(); const items = [];
+      for (let d = today(); d >= EPOCH && items.length < 90; d = addDays(d, -1)) items.push(d);
+      return `<h1>${s.archive}</h1><p class="muted">${s.archiveIntro}</p><div class="grid">${items.map((d) => {
+        const x = r["day:" + d];
+        const st = x && x.done ? `✅ ${fmtM(depthOf(x.score))}` : x && x.answers.length ? `⏸️ ${x.answers.length}/${PER_DIVE}` : s.notPlayed;
+        return `<button class="tile" data-day="${d}"><b>#${dayNo(d)}</b><small>${fmtDate(d)}<br>${st}</small></button>`;
+      }).join("")}</div>`;
+    },
+
+    party() {
+      const s = S();
+      const names = store.get("partyNames", ["", ""]);
+      return `<h1>🐡 ${s.party}</h1><p class="muted">${s.partyIntro}</p>
+        <div class="players" id="players">${names.map((n, i) => `<input maxlength="16" placeholder="${s.player} ${i + 1}" value="${esc(n)}">`).join("")}</div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost" id="addPlayer">${s.addPlayer}</button>
+          <button class="btn" id="startParty">${s.start}</button>
+        </div>`;
+    },
+
+    "party-result"() {
+      const s = S();
+      const ranked = run.players.map((p) => ({ ...p, score: sumScore(p.answers) })).sort((a, b) => b.score - a.score);
+      setSea(depthOf(ranked[0].score)); setGauge(null);
+      const medal = ["🥇", "🥈", "🥉"];
+      return `<h1 class="center" style="margin-top:4vh">${s.leaderboard}</h1>
+        <ul class="summary-list card leader">${ranked.map((p, i) => `
+          <li><div><b>${medal[i] || i + 1 + "."} ${esc(p.name)}</b><div class="q">${p.answers.map((a) => (a.tier < 0 ? MISS_EMOJI : EMOJI[a.tier])).join("")}</div></div>
+          <div class="a">${fmtM(depthOf(p.score))}<div class="q">${p.score} ${s.points}</div></div></li>`).join("")}</ul>
+        <button class="btn block" data-act="party">${s.newParty}</button>`;
     },
 
     stats() {
-      const r = results();
+      const s = S(); const r = results();
       const days = Object.entries(r).filter(([k, v]) => k.startsWith("day:") && v.done).map(([k, v]) => ({ d: k.slice(4), s: v.score }));
-      const played = days.length;
-      const best = played ? Math.max(...days.map((x) => x.s)) : 0;
-      const avg = played ? Math.round(days.reduce((s, x) => s + x.s, 0) / played) : 0;
       const set = new Set(days.map((x) => x.d));
-      let streak = 0;
-      let d = set.has(today()) ? today() : addDays(today(), -1);
+      let streak = 0, d = set.has(today()) ? today() : addDays(today(), -1);
       while (set.has(d)) { streak++; d = addDays(d, -1); }
-      const f = store.get("finds", [0, 0, 0, 0, 0, 0]);
-      const maxF = Math.max(1, ...f);
-      const colors = ["var(--t0)", "var(--t1)", "var(--t2)", "var(--t3)", "var(--t4)", "var(--bad)"];
-      const labels = [...TIERS.map((t) => t.icon + " " + t.name), MISS.icon + " Taub"];
-      return `<h1>Meine Funde</h1>
+      const best = days.length ? Math.max(...days.map((x) => x.s)) : 0;
+      const avg = days.length ? days.reduce((a, x) => a + x.s, 0) / days.length : 0;
+      const f = store.get("finds", [0, 0, 0, 0, 0, 0]); const mx = Math.max(1, ...f);
+      const cols = ["var(--t0)", "var(--t1)", "var(--t2)", "var(--t3)", "var(--t4)", "var(--bad)"];
+      const lbl = [...s.tiers.map((t, i) => EMOJI[i] + " " + t), MISS_EMOJI + " " + s.missTier];
+      return `<h1>${s.stats}</h1>
         <div class="stats">
-          <div class="stat"><b>${played}</b><small>Schichten</small></div>
-          <div class="stat"><b>${streak}</b><small>Tage am Stück</small></div>
-          <div class="stat"><b>${best}</b><small>Bestwert</small></div>
-          <div class="stat"><b>${avg}</b><small>Durchschnitt</small></div>
+          <div class="stat"><b>${days.length}</b><small>${s.played}</small></div>
+          <div class="stat"><b>${streak}</b><small>${s.streak}</small></div>
+          <div class="stat"><b>${fmtM(depthOf(best))}</b><small>${s.best}</small></div>
+          <div class="stat"><b>${fmtM(depthOf(avg))}</b><small>${s.avg}</small></div>
         </div>
-        <h2>Alle Funde</h2>
-        <div class="bars">${f.map((n, i) => `<div class="bar"><span class="lbl">${labels[i]}</span><span class="track"><span class="fill" style="display:block;width:${(n / maxF) * 100}%;background:${colors[i]}"></span></span><span class="n">${n}</span></div>`).join("")}</div>
-        <p class="muted">Endlos-Bestschnitt: <b>${store.get("endlessBest", 0)}</b> Punkte pro Begriff</p>`;
+        <h2>${s.finds}</h2>
+        ${f.map((n, i) => `<div class="bar"><span class="lbl">${lbl[i]}</span><span class="track"><span class="fill" style="width:${(n / mx) * 100}%;background:${cols[i]}"></span></span><span class="n">${n}</span></div>`).join("")}
+        <p class="muted">${s.endlessBest}: <b>${store.get("endlessBest", 0)}</b></p>`;
     },
 
     settings() {
-      const s = store.get("settings", {});
-      return `<h1>Einstellungen</h1>
-        <label class="switch"><span>Helles Design</span><input type="checkbox" id="lightToggle" ${s.light ? "checked" : ""}></label>
-        <div class="switch"><span>Alle Daten löschen</span><button class="btn small ghost" id="resetBtn">Löschen</button></div>
-        <p class="muted">Alles wird nur in deinem Browser gespeichert. Kein Konto, keine Werbung, kein Tracking.</p>`;
+      const s = S();
+      return `<h1>${s.settings}</h1>
+        <div class="switch"><span>${s.lang}</span>
+          <div><button class="btn small ${lang === "de" ? "" : "ghost"}" data-lang="de">Deutsch</button>
+          <button class="btn small ${lang === "en" ? "" : "ghost"}" data-lang="en">English</button></div></div>
+        <div class="switch"><span>${s.reset}</span><button class="btn small ghost" id="resetBtn">${s.resetBtn}</button></div>
+        <p class="muted">${s.privacy}</p>`;
     },
 
     help() {
-      return `<h1>Anleitung &amp; FAQ</h1>
-        <details open><summary>Wie funktioniert Fundstück?</summary>
-          <p>Jeden Tag gibt es sieben Begriffe – für alle gleich. Zu jedem gibst du eine Antwort. Häufige Antworten bringen wenig, seltene viel: ${TIERS.map((t) => `${t.icon} ${t.name} (${t.pts})`).join(", ")}.</p></details>
-        <details><summary>Was, wenn meine Antwort nicht erkannt wird?</summary>
-          <p>Du hast ${MAX_TRIES} Versuche pro Begriff. Tippfehler, Ein- und Mehrzahl und Schweizer/österreichische Varianten werden meist erkannt. Danach zählt der Begriff als taubes Gestein (0 Punkte).</p></details>
-        <details><summary>Woher kommt die Seltenheit?</summary>
-          <p>Jeder Begriff hat eine Liste möglicher Antworten in fünf Schichten, von „sagt fast jeder“ bis „kommt kaum jemand drauf“. Die Listen liegen offen in <code>data.js</code> und können erweitert werden.</p></details>
-        <details><summary>Kostet das etwas?</summary>
-          <p>Nein. Fundstück ist komplett kostenlos und Open Source (MIT-Lizenz). Alle Modi sind frei.</p></details>
-        <details><summary>Kann ich eigene Begriffe hinzufügen?</summary>
-          <p>Ja – im Repository einfach einen Eintrag in <code>data.js</code> ergänzen.</p></details>`;
+      const s = S();
+      return `<h1>${s.helpTitle}</h1>
+        ${s.help.map(([q, a], i) => `<details ${i < 2 ? "open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("")}
+        <h2>${lang === "de" ? "Punkte" : "Points"}</h2>
+        ${s.tiers.map((t, i) => `<div class="bar"><span class="lbl tier-${i}">${EMOJI[i]} ${t}</span><span class="track"><span class="fill" style="width:${POINTS[i]}%;background:var(--t${i})"></span></span><span class="n">${POINTS[i]}</span></div>`).join("")}`;
     },
   };
-  VIEWS.daily = VIEWS.home;
 
-  // ---------- Ereignisse ----------
+  // ================= Ereignisse pro Ansicht =================
   const BIND = {
     play() {
+      const rb = $("#readyBtn");
+      if (rb) return rb.addEventListener("click", () => { run.phase = "ask"; render("play"); });
       const form = $("#answerForm");
       if (form) {
-        const input = $("#answer");
-        input.focus();
-        form.addEventListener("submit", (e) => { e.preventDefault(); if (input.value.trim()) submitAnswer(input.value); });
-        $("#skipBtn").addEventListener("click", skip);
+        const input = $("#answer"); input.focus();
+        const pi = run.prompts[run.i];
+        const deadline = Date.now() + SECONDS * 1000;
+        const bar = $("#timerBar"), tbox = $("#timer");
+        timer = setInterval(() => {
+          const left = Math.max(0, deadline - Date.now());
+          bar.style.width = (left / (SECONDS * 1000)) * 100 + "%";
+          const num = $("#timerNum"); if (num) num.textContent = Math.ceil(left / 1000);
+          tbox.classList.toggle("low", left < 6000);
+          if (left <= 0) answer(null, "⏱");
+        }, 100);
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const v = input.value.trim(); if (!v) return;
+          const hit = lookup(pi, v);
+          if (hit) return answer(hit, v);
+          const cur = $("#timerNum").textContent;
+          $("#hint").innerHTML = `<span class="bad">${esc(S().unknown(v))}</span> <span class="timer-num" id="timerNum">${cur}</span>`;
+          form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+          input.select();
+        });
+        $("#passBtn").addEventListener("click", () => answer(null, ""));
       }
-      const nb = $("#nextBtn");
-      if (nb) { nb.addEventListener("click", next); nb.focus(); }
+      const dn = $("#depthNum");
+      if (dn && dn.dataset.to) {
+        const from = +dn.dataset.from, to = +dn.dataset.to, t0 = performance.now();
+        const step = (t) => { const k = Math.min(1, (t - t0) / 1200); dn.textContent = fmtM(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1 && document.body.contains(dn)) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+      const nb = $("#nextBtn"); if (nb) { nb.addEventListener("click", next); nb.focus(); }
       const eb = $("#endBtn");
-      if (eb) eb.addEventListener("click", () => {
-        if (run.phase === "ask") run.prompts.length = run.answers.length;
-        finish();
-      });
+      if (eb) eb.addEventListener("click", () => { run.prompts.length = run.answers.length; finish(); });
     },
     summary() {
       $("#shareBtn").addEventListener("click", share);
       const again = $("#againBtn");
-      if (again) again.addEventListener("click", () => {
-        if (run.mode === "endless") startEndless();
-        else if (run.mode === "pack") startPack(run.packKey);
-        else if (run.mode === "archive") startDaily(run.date);
-      });
+      if (again) again.addEventListener("click", () => (run.mode === "endless" ? startEndless() : startPack(run.pack)));
       const cd = $("#countdown");
       if (cd) {
         const tick = () => {
-          if (!document.body.contains(cd)) return clearInterval(timer);
-          const now = new Date(); const tm = new Date(now); tm.setHours(24, 0, 0, 0);
-          const s = Math.max(0, Math.floor((tm - now) / 1000));
-          cd.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+          if (!document.body.contains(cd)) return clearInterval(t);
+          const now = new Date(), m = new Date(now); m.setHours(24, 0, 0, 0);
+          const sec = Math.max(0, Math.floor((m - now) / 1000));
+          cd.textContent = `${pad(Math.floor(sec / 3600))}:${pad(Math.floor((sec % 3600) / 60))}:${pad(sec % 60)}`;
         };
-        const timer = setInterval(tick, 1000); tick();
+        const t = setInterval(tick, 1000); tick();
       }
     },
-    settings() {
-      $("#lightToggle").addEventListener("change", (e) => {
-        const s = store.get("settings", {}); s.light = e.target.checked; store.set("settings", s); applyTheme();
+    party() {
+      const box = $("#players");
+      const names = () => [...box.querySelectorAll("input")].map((i) => i.value.trim());
+      $("#addPlayer").addEventListener("click", () => {
+        if (box.children.length >= 8) return;
+        const inp = document.createElement("input"); inp.maxLength = 16; inp.placeholder = `${S().player} ${box.children.length + 1}`;
+        box.appendChild(inp); inp.focus();
       });
+      $("#startParty").addEventListener("click", () => {
+        const n = names().filter(Boolean);
+        if (n.length < 2) return toast(S().needTwo);
+        store.set("partyNames", n);
+        startParty(n);
+      });
+    },
+    settings() {
+      document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang, "settings")));
       $("#resetBtn").addEventListener("click", () => {
-        if (!confirm("Wirklich alle Ergebnisse und Statistiken löschen?")) return;
-        ["results", "finds", "endlessBest"].forEach((k) => { try { localStorage.removeItem("fundstueck:" + k); } catch {} });
-        toast("Alles gelöscht"); render("home");
+        if (!confirm(S().resetQ)) return;
+        ["results", "finds", "endlessBest"].forEach(store.del);
+        toast(S().deleted); render("home");
       });
     },
   };
 
   function share() {
-    const title = run.mode === "daily" || run.mode === "archive" ? `Fundstück Nr. ${dayNo(run.date)}` : `Fundstück · ${run.title}`;
-    const max = run.answers.length * TIERS[4].pts;
-    const text = `${title} ⛏️ ${run.score}/${max}\n${run.answers.map((a) => tierOf(a).share).join("")}\n${rankFor(run.score, max)}\n${location.href.split("#")[0]}`;
+    const s = S();
+    const n = run.answers.length;
+    const head = run.mode === "daily" || run.mode === "archive" ? `Plunge ${s.dailyTitle(dayNo(run.date))}` : `Plunge · ${title()}`;
+    const text = `${head} 🌊 ${fmtM(depthOf(run.score))}\n${run.answers.map((a) => (a.tier < 0 ? MISS_EMOJI : EMOJI[a.tier])).join("")}\n${run.score}/${n * 100} · ${rankOf(run.score, n * 100)}\n${location.href.split("#")[0]}`;
     if (navigator.share) navigator.share({ text }).catch(() => {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("Kopiert!"), () => toast("Kopieren nicht möglich"));
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast(s.copied), () => {});
   }
 
-  function startDaily(date = today()) {
-    const isToday = date === today();
-    startRun(isToday ? "daily" : "archive", "day:" + date, `Fundstück Nr. ${dayNo(date)}`, dailyPrompts(date));
-    run.date = date;
-  }
-  function startEndless() {
-    endlessRecent = [];
-    run = { mode: "endless", key: null, title: "Endlos", prompts: [nextEndlessPrompt()], i: 0, answers: [], tries: 0, wrong: [], phase: "ask" };
-    render("play");
-  }
-  function startPack(k) {
-    run = { mode: "pack", key: null, title: PACKS[k], packKey: k, prompts: packPrompts(k), i: 0, answers: [], tries: 0, wrong: [], phase: "ask" };
-    render("play");
+  // ================= Navigation =================
+  function setLang(l, view) { lang = l; store.set("lang", l); render(view); }
+
+  function buildDrawer() {
+    const s = S();
+    $("#drawerInner").innerHTML = `
+      <p class="drawer-title">PLUNGE</p>
+      <button data-act="daily">🤿 ${s.today}</button>
+      <button data-act="endless">♾️ ${s.endless}</button>
+      <button data-view="packs">🎒 ${s.packs}</button>
+      <button data-view="archive">⟲ ${s.archive}</button>
+      <button data-view="party">🐡 ${s.party}</button>
+      <button data-view="stats">📊 ${s.stats}</button>
+      <button data-view="settings">⚙️ ${s.settings}</button>
+      <button data-view="help">❓ ${s.helpTitle}</button>
+      <p class="drawer-foot">${s.foot}</p>`;
   }
 
   document.addEventListener("click", (e) => {
-    const go = e.target.closest("[data-go]");
-    if (go) {
-      const v = go.dataset.go;
-      if (v === "daily") return startDaily();
-      if (v === "endless") return startEndless();
-      return render(v);
-    }
-    const pk = e.target.closest("[data-pack]");
-    if (pk) return startPack(pk.dataset.pack);
-    const dy = e.target.closest("[data-day]");
-    if (dy) return startDaily(dy.dataset.day);
-    const nav = e.target.closest(".drawer [data-view]");
-    if (nav) {
-      const v = nav.dataset.view;
-      if (v === "endless") return startEndless();
-      return render(v);
-    }
+    const t = e.target.closest("[data-act],[data-view],[data-pack],[data-day]");
+    if (!t) return;
+    if (t.dataset.act === "daily") return startDaily();
+    if (t.dataset.act === "endless") return startEndless();
+    if (t.dataset.act === "party") return render("party");
+    if (t.dataset.view) return render(t.dataset.view);
+    if (t.dataset.pack) return startPack(t.dataset.pack);
+    if (t.dataset.day) return startDaily(t.dataset.day);
   });
 
-  // Menü
   const drawer = $("#drawer"), scrim = $("#scrim");
   function openDrawer() { drawer.classList.add("open"); scrim.classList.add("show"); drawer.setAttribute("aria-hidden", "false"); }
   function closeDrawer() { drawer.classList.remove("open"); scrim.classList.remove("show"); drawer.setAttribute("aria-hidden", "true"); }
@@ -518,19 +653,17 @@
   scrim.addEventListener("click", closeDrawer);
   $("#logoBtn").addEventListener("click", () => render("home"));
   $("#helpBtn").addEventListener("click", () => render("help"));
+  $("#langBtn").addEventListener("click", () => {
+    const inGame = run && !run.done && (run.phase === "ask");
+    if (inGame) return toast(lang === "de" ? "Sprache nach dem Begriff wechseln" : "Switch language after this prompt");
+    const view = app.querySelector(".hero") ? "home" : app.querySelector(".final-depth") ? "summary" : app.querySelector(".reveal") ? "play" : "home";
+    setLang(lang === "de" ? "en" : "de", view);
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 
-  let toastTimer;
-  function toast(msg) {
-    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
-  }
+  let toastT;
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); }
 
-  function applyTheme() { document.documentElement.classList.toggle("light", !!store.get("settings", {}).light); }
-
-  // Für Tests
-  window.__fundstueck = { lookup, norm, dailyPrompts, INDEX };
-
-  applyTheme();
+  window.__plunge = { lookup, norm, dailyPrompts, setLang: (l) => { lang = l; }, DE, EN };
   render("home");
 })();

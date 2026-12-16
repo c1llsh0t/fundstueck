@@ -1,4 +1,4 @@
-// Fundstück – Begriffsdaten
+// Plunge – deutsche Begriffe (data-en.js hat dieselbe Reihenfolge auf Englisch)
 // Jeder Begriff hat 5 Stufen, von "sagt fast jeder" (0) bis "sehr selten" (4).
 // Wörter sind mit Komma getrennt, Synonyme/Schreibweisen mit "/".
 // Neue Begriffe einfach unten anhängen – das Spiel nimmt sie automatisch auf.
