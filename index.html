@@ -7,9 +7,7 @@
   <meta name="description" content="Free daily word game: 7 prompts, 25 seconds each. Rare answers sink you deeper. Kostenloses tägliches Wortspiel auf Deutsch und Englisch.">
   <meta name="theme-color" content="#0b2a44">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤿</text></svg>">
-  <link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="scene" aria-hidden="true"></canvas>
@@ -34,8 +32,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="matcher.js"></script>
   <script src="data.js"></script>
   <script src="data-en.js"></script>
+  <script src="plurals-de.js"></script>
+  <script src="words-ing.js"></script>
+  <script src="words-ung.js"></script>
+  <script src="trigrams-de.js"></script>
   <script src="scene.js"></script>
   <script src="app.js"></script>
 </body>

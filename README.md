@@ -66,6 +66,13 @@ Typos, plurals and articles are matched automatically.
 Alle Pixel-Sprites (Boot, U-Boot, Fische, Quallen, Tiefseetiere, Wolken) sind selbst gezeichnet in `scene.js`.
 Schriften: *Press Start 2P* und *VT323* (SIL Open Font License, siehe `fonts/OFL-LICENSE.txt`), lokal eingebunden – kein Google-Tracking.
 
+## Antwort-Erkennung / Answer matching
+
+- `matcher.js`: erkennt Tippfehler, Mehrzahl (Äpfel → Apfel, leaves → leaf), Artikel und Antworten aus mehreren Wörtern („a red apple“).
+- Wortendungs-Begriffe („-ing“, „-ung“) werden nach Regel geprüft: jedes echte Wort zählt.
+  - `words-ing.js`: englische Wörter auf -ing ([an-array-of-english-words](https://github.com/words/an-array-of-english-words), MIT)
+  - `words-ung.js`, `plurals-de.js`, `trigrams-de.js`: aus [german-pos-dict](https://github.com/languagetool-org/german-pos-dict) (LanguageTool) über german-words-dict, **CC BY-SA 4.0**
+
 ## Lizenz / License
 
-Code: MIT · Fonts: OFL 1.1
+Code: MIT · Fonts: OFL 1.1 · Deutsche Wortdaten: CC BY-SA 4.0

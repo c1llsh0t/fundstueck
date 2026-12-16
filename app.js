@@ -140,27 +140,6 @@
   const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
   const fmtDate = (s) => parseYmd(s).toLocaleDateString(lang === "de" ? "de-CH" : "en-GB", { weekday: "short", day: "numeric", month: "short" });
 
-  function norm(s) {
-    return s.toLowerCase().trim()
-      .replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
-      .normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/^(der|die|das|ein|eine|einen|the|a|an|some)\s+/, "")
-      .replace(/[^a-z0-9]/g, "");
-  }
-  function lev(a, b, max) {
-    if (Math.abs(a.length - b.length) > max) return max + 1;
-    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      const cur = [i]; let rowMin = i;
-      for (let j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-        if (cur[j] < rowMin) rowMin = cur[j];
-      }
-      if (rowMin > max) return max + 1;
-      prev = cur;
-    }
-    return prev[b.length];
-  }
   function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) {
     let a = seed >>> 0;
@@ -168,36 +147,23 @@
   }
   function shuffled(arr, rand) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  // ================= Antwort-Index =================
+  // ================= Antwort-Erkennung (matcher.js) =================
+  const MATCH = window.PlungeMatcher;
   const INDEX = { de: [], en: [] };
-  function index(pi) {
-    if (INDEX[lang][pi]) return INDEX[lang][pi];
-    const map = new Map(); const groups = [];
-    PROMPTS()[pi].t.forEach((line, tier) => {
-      line.split(",").map((x) => x.trim()).filter(Boolean).forEach((group) => {
-        const variants = group.split("/").map((v) => v.trim()).filter(Boolean);
-        const entry = { tier, label: cap(variants[0]) }; let isNew = false;
-        variants.forEach((v) => { const k = norm(v); if (k && !map.has(k)) { map.set(k, entry); isNew = true; } });
-        if (isNew) groups.push(entry);
-      });
-    });
-    return (INDEX[lang][pi] = { map, groups, keys: [...map.keys()] });
+  let DICTS = null;
+  function dicts() {
+    if (!DICTS) DICTS = {
+      ing: { exact: new Set((window.PLUNGE_WORDS_ING || "").split(" ")) },
+      ung: { exact: new Set((window.PLUNGE_WORDS_UNG || "").split(" ")), compound: true, lenient: 6, trigrams: trigramSet(window.PLUNGE_TRIGRAMS_DE || "") },
+    };
+    return DICTS;
   }
+  function trigramSet(s) { const t = new Set(); for (let i = 0; i + 3 <= s.length; i += 3) t.add(s.slice(i, i + 3)); return t; }
+  function index(pi) { return INDEX[lang][pi] || (INDEX[lang][pi] = MATCH.buildIndex(PROMPTS()[pi])); }
   function lookup(pi, input) {
-    const { map, keys } = index(pi);
-    const k = norm(input);
-    if (k.length < 2) return null;
-    if (map.has(k)) return map.get(k);
-    for (const suf of ["s", "es", "n", "en", "e", "er", "nen", "ies"]) {
-      if (map.has(k + suf)) return map.get(k + suf);
-      if (k.endsWith(suf) && map.has(k.slice(0, -suf.length))) return map.get(k.slice(0, -suf.length));
-    }
-    if (k.endsWith("ies") && map.has(k.slice(0, -3) + "y")) return map.get(k.slice(0, -3) + "y");
-    const max = k.length >= 9 ? 2 : k.length >= 5 ? 1 : 0;
-    if (!max) return null;
-    let best = null, bestD = max + 1;
-    for (const key of keys) { const d = lev(k, key, max); if (d < bestD) { bestD = d; best = key; } }
-    return best ? map.get(best) : null;
+    const p = PROMPTS()[pi];
+    const dict = p.rule ? dicts()[p.rule.split(":")[1]] : null;
+    return MATCH.lookup(index(pi), p, input, lang, { plurals: window.PLUNGE_PLURALS_DE, dict });
   }
 
   // ================= Tiefe =================
@@ -276,6 +242,8 @@
 
   function answer(entry, input) {
     stopTimer();
+    run.deadline = null;
+    if (run.phase !== "ask") return;
     run.answers.push(entry ? { input, label: entry.label, tier: entry.tier } : { input, label: null, tier: -1 });
     run.phase = "reveal";
     persist();
@@ -321,6 +289,7 @@
     document.body.classList.toggle("home", view === "home");
     $("#langBtn").textContent = lang.toUpperCase();
     buildDrawer();
+    app.dataset.current = view;
     app.innerHTML = VIEWS[view]();
     (BIND[view] || (() => {}))();
     const ingame = view === "play" || view === "summary";
@@ -390,7 +359,7 @@
         const last = run.mode !== "endless" && run.i === run.prompts.length - 1;
         return `${hud.replace(`id="depthNum">${fmtM(depth)}`, `id="depthNum" data-from="${prev}" data-to="${depth}">${fmtM(prev)}`)}
           <p class="prompt-label">${esc(title())}</p>
-          <p class="prompt">${esc(p.q)}</p>
+          <p class="prompt">${esc(p.q).replace(/(\S*-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</p>
           <div class="card reveal">
             <span class="emoji">${a.tier < 0 ? MISS_EMOJI : EMOJI[a.tier]}</span>
             <div class="tier ${a.tier < 0 ? "tier-x" : "tier-" + a.tier}">${a.tier < 0 ? s.missTier : s.tiers[a.tier]}</div>
@@ -405,7 +374,7 @@
 
       return `${hud}
         <p class="prompt-label">${esc(title())} · ${s.prompt} ${run.i + 1}${run.mode === "endless" ? "" : ` ${s.of} ${run.prompts.length}`}</p>
-        <p class="prompt">${esc(p.q)}</p>
+        <p class="prompt">${esc(p.q).replace(/(\S*-\S+)/g, '<span style="white-space:nowrap">$1</span>')}</p>
         <div class="timer" id="timer"><div id="timerBar"></div></div>
         <form class="answer-form" id="answerForm" autocomplete="off">
           <input id="answer" placeholder="${s.placeholder}" maxlength="40" autocapitalize="off" spellcheck="false" enterkeyhint="go">
@@ -532,15 +501,19 @@
       if (form) {
         const input = $("#answer"); input.focus();
         const pi = run.prompts[run.i];
-        const deadline = Date.now() + SECONDS * 1000;
+        if (!run.deadline) run.deadline = Date.now() + SECONDS * 1000;
+        const deadline = run.deadline;
         const bar = $("#timerBar"), tbox = $("#timer");
-        timer = setInterval(() => {
+        const myRun = run, myI = run.i, myP = run.p;
+        const iv = setInterval(() => {
+          if (run !== myRun || run.i !== myI || run.p !== myP || run.phase !== "ask" || !document.body.contains(bar)) return clearInterval(iv);
           const left = Math.max(0, deadline - Date.now());
           bar.style.width = (left / (SECONDS * 1000)) * 100 + "%";
           const num = $("#timerNum"); if (num) num.textContent = Math.ceil(left / 1000);
           tbox.classList.toggle("low", left < 6000);
-          if (left <= 0) answer(null, "⏱");
+          if (left <= 0) { clearInterval(iv); answer(null, "⏱"); }
         }, 100);
+        timer = iv;
         form.addEventListener("submit", (e) => {
           e.preventDefault();
           const v = input.value.trim(); if (!v) return;
@@ -649,9 +622,7 @@
   $("#logoBtn").addEventListener("click", () => render("home"));
   $("#helpBtn").addEventListener("click", () => render("help"));
   $("#langBtn").addEventListener("click", () => {
-    const inGame = run && !run.done && (run.phase === "ask");
-    if (inGame) return toast(lang === "de" ? "Sprache nach dem Begriff wechseln" : "Switch language after this prompt");
-    const view = app.querySelector(".hero") ? "home" : app.querySelector(".final-depth") ? "summary" : app.querySelector(".reveal") ? "play" : "home";
+    const view = app.dataset.current || "home";
     setLang(lang === "de" ? "en" : "de", view);
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
@@ -659,6 +630,6 @@
   let toastT;
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); }
 
-  window.__plunge = { lookup, norm, dailyPrompts, setLang: (l) => { lang = l; }, DE, EN };
+  window.__plunge = { lookup, dailyPrompts, setLang: (l) => { lang = l; }, DE, EN, get run() { return run; } };
   render("home");
 })();
