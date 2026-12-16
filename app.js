@@ -207,14 +207,8 @@
   const sumScore = (answers) => answers.reduce((s, a) => s + (a.tier < 0 ? 0 : POINTS[a.tier]), 0);
 
   function setSea(m) {
-    const sea = $("#sea");
-    if (m == null) { sea.classList.add("surface"); sea.style.cssText = ""; return; }
-    sea.classList.remove("surface");
-    const f = Math.min(1, m / MAX_DEPTH);
-    const l1 = 42 - 38 * Math.pow(f, 0.6), l2 = 26 - 24 * Math.pow(f, 0.5);
-    const h = 200 + 25 * f;
-    sea.style.setProperty("--sea-top", `hsl(${h} 70% ${l1}%)`);
-    sea.style.setProperty("--sea-bot", `hsl(${h + 10} 70% ${Math.max(2, l2)}%)`);
+    if (m == null) window.PlungeScene.surface();
+    else window.PlungeScene.dive(m);
   }
   function setGauge(m) {
     const g = $("#gauge");
@@ -324,6 +318,7 @@
     stopTimer();
     closeDrawer();
     document.documentElement.lang = lang;
+    document.body.classList.toggle("home", view === "home");
     $("#langBtn").textContent = lang.toUpperCase();
     buildDrawer();
     app.innerHTML = VIEWS[view]();

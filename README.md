@@ -61,6 +61,11 @@ No build, no server: open `index.html` or publish via GitHub Pages.
 Tippfehler, Mehrzahl, ä/ae, ß/ss und Artikel werden automatisch erkannt.
 Typos, plurals and articles are matched automatically.
 
+## Pixel-Look
+
+Alle Pixel-Sprites (Boot, U-Boot, Fische, Quallen, Tiefseetiere, Wolken) sind selbst gezeichnet in `scene.js`.
+Schriften: *Press Start 2P* und *VT323* (SIL Open Font License, siehe `fonts/OFL-LICENSE.txt`), lokal eingebunden – kein Google-Tracking.
+
 ## Lizenz / License
 
-MIT
+Code: MIT · Fonts: OFL 1.1

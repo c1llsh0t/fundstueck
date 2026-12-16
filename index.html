@@ -7,15 +7,15 @@
   <meta name="description" content="Free daily word game: 7 prompts, 25 seconds each. Rare answers sink you deeper. Kostenloses tägliches Wortspiel auf Deutsch und Englisch.">
   <meta name="theme-color" content="#0b2a44">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤿</text></svg>">
+  <link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sea" id="sea" aria-hidden="true">
-    <div class="bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  </div>
+  <canvas id="scene" aria-hidden="true"></canvas>
 
   <header class="topbar">
-    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 7 5" width="21" height="15" shape-rendering="crispEdges" fill="currentColor"><rect width="7" height="1"/><rect y="2" width="7" height="1"/><rect y="4" width="7" height="1"/></svg></button>
     <button class="logo" id="logoBtn">PLUNGE</button>
     <div class="top-right">
       <button class="lang-btn" id="langBtn" aria-label="Sprache / Language">DE</button>
@@ -36,6 +36,7 @@
 
   <script src="data.js"></script>
   <script src="data-en.js"></script>
+  <script src="scene.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
