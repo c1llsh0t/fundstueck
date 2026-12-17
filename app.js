@@ -165,11 +165,16 @@
     return (DICTS[key] = { exact: new Set(src.split(" ")), compound: true, lenient: 3, trigrams: DICTS.tri });
   }
   function trigramSet(s) { const t = new Set(); for (let i = 0; i + 3 <= s.length; i += 3) t.add(s.slice(i, i + 3)); return t; }
-  function index(pi) { return INDEX[lang][pi] || (INDEX[lang][pi] = MATCH.buildIndex(PROMPTS()[pi])); }
+  function index(pi) {
+    if (INDEX[lang][pi]) return INDEX[lang][pi];
+    const inc = (DE[pi].inc || []).map((j) => PROMPTS()[j]).filter(Boolean);
+    return (INDEX[lang][pi] = MATCH.buildIndex(PROMPTS()[pi], inc));
+  }
   function lookup(pi, input) {
     const p = PROMPTS()[pi];
     const dict = dictFor(p);
-    return MATCH.lookup(index(pi), p, input, lang, { plurals: window.PLUNGE_PLURALS_DE, dict });
+    if (!DICTS.tri) DICTS.tri = trigramSet(window.PLUNGE_TRIGRAMS_DE || "");
+    return MATCH.lookup(index(pi), p, input, lang, { plurals: window.PLUNGE_PLURALS_DE, dict, trigrams: lang === "de" ? DICTS.tri : null });
   }
 
   // ================= Tiefe =================

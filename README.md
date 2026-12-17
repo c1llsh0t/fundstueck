@@ -73,6 +73,13 @@ Schriften: *Press Start 2P* und *VT323* (SIL Open Font License, siehe `fonts/OFL
   - `words-en.js`: englische Wörter für die Regel-Begriffe (-ing, sun-, snow-) ([an-array-of-english-words](https://github.com/words/an-array-of-english-words), MIT)
   - `words-ung.js`, `plurals-de.js`, `trigrams-de.js`: aus [german-pos-dict](https://github.com/languagetool-org/german-pos-dict) (LanguageTool) über german-words-dict, **CC BY-SA 4.0**
 
+## Wie die Antworten geprüft werden (wie bei Krillion)
+
+1. **Grosse Antwortlisten** aus offenen Kategorielisten ([dariusk/corpora](https://github.com/dariusk/corpora), CC0): Vögel, Berufe, Sportarten, Hunderassen (auch deutsch), Dinosaurier, Edelsteine, Getränke, Hauptstädte …
+2. **Seltenheit über Worthäufigkeit**: neue Antworten werden über [wordfreq](https://github.com/rspeer/wordfreq) (CC BY-SA 4.0) eingestuft. Je seltener ein Wort in echten Texten ist, desto mehr Punkte.
+3. **Verwandte Begriffe**: z. B. „Ein Hobby“ akzeptiert auch alle Sportarten, Tänze, Instrumente und Spiele.
+4. **Zusammengesetzte Wörter** (Deutsch): Marienkäfer, Zitronenbaum, Zwergpudel … werden über das Hauptwort erkannt; Fantasiewörter fallen über eine Buchstaben-Plausibilitätsprüfung raus.
+
 ## Lizenz / License
 
 Code: MIT · Fonts: OFL 1.1 · Deutsche Wortdaten: CC BY-SA 4.0

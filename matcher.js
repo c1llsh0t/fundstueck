@@ -28,6 +28,14 @@
     return prev[b.length];
   }
 
+  // Ist ein Wortteil plausibel deutsch? (alle Buchstaben-Dreiergruppen kommen in echten Wörtern vor)
+  function plausible(part, trigrams) {
+    if (!trigrams) return true;
+    const x = "^" + part + "$";
+    for (let i = 0; i + 3 <= x.length; i++) if (!trigrams.has(x.slice(i, i + 3))) return false;
+    return true;
+  }
+
   const EN_IRREGULAR = {
     mice: "mouse", geese: "goose", teeth: "tooth", feet: "foot", children: "child", men: "man", women: "woman",
     people: "person", oxen: "ox", lice: "louse", dice: "die", cacti: "cactus", fungi: "fungus", knives: "knife",
@@ -56,17 +64,19 @@
     return [...new Set(out)];
   }
 
-  function buildIndex(prompt) {
+  function buildIndex(prompt, related) {
     const map = new Map(); const groups = [];
-    prompt.t.forEach((line, tier) => {
+    const add = (p, own) => p.t.forEach((line, tier) => {
       line.split(",").map((x) => x.trim()).filter(Boolean).forEach((group) => {
         const variants = group.split("/").map((v) => v.trim()).filter(Boolean);
         const entry = { tier, label: variants[0].charAt(0).toUpperCase() + variants[0].slice(1) };
         let isNew = false;
         variants.forEach((v) => { const k = norm(v); if (k && !map.has(k)) { map.set(k, entry); isNew = true; } });
-        if (isNew) groups.push(entry);
+        if (isNew && own) groups.push(entry);
       });
     });
+    add(prompt, true);
+    (related || []).forEach((p) => add(p, false));
     return { map, groups, keys: [...map.keys()] };
   }
 
@@ -104,10 +114,29 @@
     if (isSuffix && dict.compound) for (let i = 2; i <= w.length - arg.length - 2; i++) if (dict.exact.has(w.slice(i))) return true;
     // Grosszügig (Deutsch): jede plausible Wortbildung, Fantasiewörter fallen über die Buchstaben-Dreiergruppen raus
     if (dict.lenient && rest.length >= dict.lenient && /[aeiouy]/.test(rest) && !/(.)\1\1/.test(w)) {
-      if (!dict.trigrams) return true;
-      const x = "^" + w + "$";
-      for (let i = 0; i + 3 <= x.length; i++) if (!dict.trigrams.has(x.slice(i, i + 3))) return null;
-      return true;
+      return plausible(rest, dict.trigrams) ? true : null;
+    }
+    return null;
+  }
+
+  // Zusammengesetzte Wörter über das Hauptwort ("Marienkäfer" -> käfer, "lemon tree" -> tree)
+  const STOP = /^(the|a|an|some|my|der|die|das|ein|eine|einen|mein|meine)$/;
+  function headCheck(prompt, input, lang, trigrams) {
+    if (!prompt.h) return null;
+    const heads = prompt._heads || (prompt._heads = prompt.h.split(" ").map(norm).filter(Boolean));
+    const ws = words(input).filter((w) => !STOP.test(w));
+    if (!ws.length) return null;
+    const label = String(input).trim().replace(/^\w/, (c) => c.toUpperCase());
+    const last = ws[ws.length - 1];
+    const lastStems = stems(last, lang);
+    if (ws.length > 1) return heads.some((h) => lastStems.includes(h)) ? { tier: 3, label, head: true } : null;
+    if (lang !== "de") return null;
+    for (const w of lastStems) for (const h of heads) {
+      if (h.length < 4 && !["hai", "wal", "bau"].includes(h)) continue;
+      if (w.endsWith(h) && w.length - h.length >= 3) {
+        if (!plausible(w.slice(0, -h.length), trigrams)) return null;
+        return { tier: 3, label, head: true };
+      }
     }
     return null;
   }
@@ -122,6 +151,8 @@
       const w = words(input)[0];
       return { tier: 3, label: w.charAt(0).toUpperCase() + w.slice(1), rule: true };
     }
+    hit = headCheck(prompt, input, lang, opts.trigrams);
+    if (hit) return hit;
     hit = fuzzy(idx, k);
     if (hit) return hit;
     // Mehrere Wörter: das Hauptwort steht am Ende ("a red apple", "kalte Dusche") – nur exakte Treffer
@@ -137,7 +168,7 @@
     return null;
   }
 
-  const api = { norm, words, lev, stems, buildIndex, lookup, ruleCheck };
+  const api = { norm, words, lev, stems, buildIndex, lookup, ruleCheck, headCheck };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PlungeMatcher = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -13,84 +13,84 @@ window.FUNDSTUECK_PACKS = {
 };
 
 window.FUNDSTUECK_PROMPTS = [
-  { q: "Eine Obstsorte", p: "essen", t: [
+  { q: "Eine Obstsorte", p: "essen", h: "beere beeren apfel birne pflaume kirsche melone orange traube frucht früchte", t: [
     "apfel,banane",
     "erdbeere,birne,orange/apfelsine,kirsche,traube/weintraube",
     "kiwi,ananas,mango,pfirsich,pflaume/zwetschge/zwetschke,melone,wassermelone,himbeere,zitrone,datteln,kokosnuss",
     "aprikose/marille,heidelbeere/blaubeere,johannisbeere,nektarine,mandarine,grapefruit,papaya,granatapfel,brombeere,stachelbeere,feige,limette,litschi,clementine,avocado,tomate,olive,honigmelone,cantaloupe,beeren",
     "quitte,physalis,kaki,maracuja/passionsfrucht,sternfrucht/karambole,drachenfrucht/pitaya,mirabelle,holunder,cranberry/moosbeere,durian,guave,kumquat,mangostane,rambutan,jackfrucht,schlehe,mispel,sanddorn,preiselbeere,maulbeere,pomelo,cherimoya,tamarinde,loquat",
   ]},
-  { q: "Ein Gemüse", p: "essen", t: [
+  { q: "Ein Gemüse", p: "essen", h: "kohl salat rübe rüben bohne bohnen erbse erbsen zwiebel kraut rettich kürbis", t: [
     "karotte/möhre/rüebli,tomate,gurke",
     "kartoffel,paprika,brokkoli,salat,zwiebel,zucchini,blumenkohl,knoblauch,broccoli,weisskohl",
     "spinat,erbse,lauch/porree,mais,kohl,aubergine,kürbis,bohne,radieschen,kopfsalat,eisbergsalat,linsen,kichererbsen,rettich",
     "rosenkohl,spargel,sellerie,rotkohl/blaukraut,fenchel,kohlrabi,rote bete/rande/rote beete,grünkohl,wirsing,mangold,sauerkraut,rucola,artischocke,pilze,champignons,peperoni,chili,ingwer,frühlingszwiebel,schalotte,feldsalat,nüsslisalat,chinakohl",
     "pastinake,topinambur,schwarzwurzel,steckrübe,okra,romanesco,petersilienwurzel,chicorée/chicoree,pak choi,mairübe,yamswurzel,süßkartoffel,meerrettich,rhabarber,portulak,cardy,haferwurzel,kerbelrübe,yacon,edamame,knollensellerie",
   ]},
-  { q: "Etwas, das man frühstückt", p: "essen", t: [
+  { q: "Etwas, das man frühstückt", p: "essen", h: "brot brötchen müsli flocken joghurt saft toast", t: [
     "brot,müsli,brötchen/semmel/weggli",
     "ei/eier,kaffee,cornflakes,joghurt,toast,marmelade/konfitüre,croissant/gipfeli,haferflocken",
     "honig,käse,butter,pfannkuchen/pancakes,rührei,porridge/haferbrei,nutella,obst,tee,orangensaft,salami,schinken,früchte,apfel,banane",
     "speck/bacon,wurst,quark,waffel,birchermüesli/bircher,avocado toast,zopf,smoothie,spiegelei,omelett,granola,bagel,saft,milch,butterzopf,laugenbrezel,brezel",
     "shakshuka,french toast/arme ritter,lachs,bohnen,congee,kakao,miso,reis,crêpe,müsliriegel,leberwurst,weißwurst,quiche,chia pudding,datteln,oliven,tortilla",
   ]},
-  { q: "Ein Getränk", p: "essen", t: [
+  { q: "Ein Getränk", p: "essen", h: "saft bier wein schnaps likör limonade milch shake kaffee wasser schorle", t: [
     "wasser,cola,kaffee",
     "tee,bier,saft,milch,wein,limonade,sprudel,limo,ice tea,multivitaminsaft",
     "apfelschorle/schorle,orangensaft,eistee,kakao,sekt,fanta,sprite,mineralwasser,rotwein,weisswein,prosecco,latte macchiato,grüntee,kräutertee,pfefferminztee,heisse schokolade,milchshake",
     "rivella,smoothie,espresso,cappuccino,whisky,wodka,rum,champagner,energy drink/red bull,radler,apfelsaft,glühwein,gin,schnaps,likör,cocktail,mojito,aperol,hugo,süssmost,aperol spritz",
     "kefir,kombucha,matcha,mate,ayran,lassi,buttermilch,most,sake,absinth,grappa,eierlikör,met,kwass,horchata,chai,club mate,bubble tea,ingwershot,fassbrause",
   ]},
-  { q: "Etwas mit Käse", p: "essen", t: [
+  { q: "Etwas mit Käse", p: "essen", h: "käse", t: [
     "pizza,käsebrot",
     "fondue,raclette,lasagne,burger/cheeseburger,toast,käsetoast,spätzle,makkaroni",
     "nudeln/pasta,käsespätzle,nachos,überbackenes,quiche,sandwich,gratin,auflauf,kartoffelgratin,schnitzel,baguette,brötchen",
     "käsekuchen,omelett,quesadilla,tortellini,maccheroni/älplermagronen,risotto,zwiebelkuchen,salat,mac and cheese,croque monsieur,ravioli,käsesosse,wähe,käsewähe,chili cheese,käseplatte,brot,cracker,käsestangen",
     "flammkuchen,käsefondue,caprese,khachapuri,poutine,arancini,tiramisu,welsh rarebit,cordon bleu,käseschnitte,börek,frico,saganaki,halloumi",
   ]},
-  { q: "Ein Gewürz oder Kraut", p: "essen", t: [
+  { q: "Ein Gewürz oder Kraut", p: "essen", h: "pfeffer salz kraut gewürz minze basilikum", t: [
     "salz,pfeffer",
     "paprika,basilikum,zimt,oregano,petersilie,pfefferminze",
     "curry,chili,knoblauch,thymian,rosmarin,schnittlauch,muskat,kümmel,currypulver,cayenne,muskatnuss,lorbeerblatt",
     "kurkuma,ingwer,kreuzkümmel/cumin,koriander,dill,minze,salbei,vanille,lorbeer,nelke,majoran,estragon,anis,fenchel,senf,meerrettich,zitronenmelisse,maggi,aromat,garam masala",
     "kardamom,safran,sternanis,bockshornklee,liebstöckel,zitronengras,sumach,za'atar/zaatar,asafoetida,wacholder,piment,galgant,bärlauch,kerbel,borretsch,ysop,mohn,schwarzkümmel,senfsaat,annatto,tonkabohne,fenchelsaat",
   ]},
-  { q: "Eine Süßigkeit", p: "essen", t: [
+  { q: "Eine Süßigkeit", p: "essen", h: "schokolade bonbon bonbons riegel gummi lakritz keks kekse praline kuchen torte", t: [
     "schokolade,gummibärchen",
     "bonbon,lutscher,kaugummi,lakritze,keks,lolli",
     "marshmallow,praline,kuchen,eis,zuckerwatte,marzipan,toblerone,haribo,smarties,torte,glace,schokoriegel,kitkat,kinder überraschung,überraschungsei,ragusa,ovomaltine",
     "nougat,mars,snickers,kinder schokolade,twix,brownie,donut,karamell,m&ms,trüffel,schokokuss,lindt,milka,berliner,muffin,lebkuchen,schoggi,mentos,tic tac,gummischlangen,colafläschchen,saure zungen",
     "turrón,halva/halwa,baklava,mochi,lokum,nonnenfürzle,brause,magenbrot,läckerli,dragee,fudge,toffee,krokant,pfefferminz,maoam,salmiak,biberli,meringue,macaron,zuckerstange,mäusespeck",
   ]},
-  { q: "Ein Tier im Zoo", p: "tiere", t: [
+  { q: "Ein Tier im Zoo", p: "tiere", inc: [9,10,50,11], h: "affe bär katze antilope hirsch schlange echse", t: [
     "elefant,löwe,giraffe,affe",
     "tiger,zebra,pinguin,bär,eisbär,braunbär,alligator",
     "nashorn,flusspferd/nilpferd,krokodil,gorilla,schimpanse,robbe,seehund,flamingo,känguru,seelöwe,otter,echse,leguan,schildkröte,dromedar,alpaka",
     "erdmännchen,lama,kamel,panda,leopard,orang-utan,gepard,koala,papagei,schlange,wolf,strauß,jaguar,pavian,pfau,eule,bison,büffel,hirsch,reh,ziege,steinbock,antilope,gazelle,hyäne,yak",
     "okapi,tapir,ameisenbär,faultier,fossa,kapuzineraffe,gürteltier,lemur/katta,zwergflusspferd,schneeleopard,kattas,bongo,gnu,onager,warzenschwein,nasenbär,serval,binturong,komodowaran,axolotl,pelikan,marabu,wombat",
   ]},
-  { q: "Ein Haustier", p: "tiere", t: [
+  { q: "Ein Haustier", p: "tiere", inc: [49], h: "hund katze maus fisch vogel schildkröte spinne", t: [
     "hund,katze",
     "hamster,kaninchen/hase,meerschweinchen,fisch,goldfisch,wellensittich,welpe,kätzchen",
     "maus,ratte,vogel,schildkröte,papagei,pferd,echse",
     "frettchen,chinchilla,degu,kanarienvogel,wüstenrennmaus/rennmaus,schlange,bartagame,gecko,huhn,pony,frosch,spinne,nymphensittich,schaf,kuh",
     "axolotl,vogelspinne,stabheuschrecke,leguan,chamäleon,zwergkaninchen,igel,kakadu,alpaka,ziege,schwein,minischwein,esel,krebs,garnele,schnecke,achatschnecke,skorpion,ente,taube,koi,gottesanbeterin",
   ]},
-  { q: "Ein Vogel", p: "tiere", t: [
+  { q: "Ein Vogel", p: "tiere", h: "vogel meise specht falke adler eule taube ente gans möwe fink reiher papagei kauz huhn sittich schwalbe lerche drossel geier rabe krähe ammer", t: [
     "adler,amsel,taube",
     "spatz,papagei,pinguin,meise,rabe,eule,sperling,kohlmeise,blaumeise",
     "storch,schwan,ente,möwe,specht,huhn,strauß,falke,krähe,elster,hahn,buchfink",
     "rotkehlchen,flamingo,pfau,kolibri,gans,fink,uhu,kuckuck,papageientaucher,pelikan,geier,kranich,habicht,bussard,star,wellensittich,kanarienvogel,truthahn,pute,fasan,steinadler,seeadler",
     "eisvogel,wiedehopf,zaunkönig,dompfaff/gimpel,stieglitz/distelfink,kiwi,albatros,kormoran,reiher,emu,nandu,tukan,kakadu,ara,beo,zilpzalp,mauersegler,schwalbe,lerche,nachtigall,kondor,wachtel,auerhahn,haubentaucher,sekretär,dodo,trottellumme",
   ]},
-  { q: "Ein Tier im Meer", p: "tiere", t: [
+  { q: "Ein Tier im Meer", p: "tiere", h: "fisch hai wal qualle krebs muschel schnecke rochen krabbe garnele robbe stern", t: [
     "hai,wal,delfin/delphin,fisch",
     "qualle,krake/oktopus,seestern,schildkröte,robbe,krebs,languste",
     "krabbe,hummer,seepferdchen,muschel,rochen,thunfisch,lachs,tintenfisch,orca/schwertwal,meeresschildkröte,seehund,seelöwe,buckelwal,stachelrochen,nemo,makrele,kabeljau,dorsch",
     "seeigel,clownfisch,barrakuda,muräne,blauwal,seekuh,walross,garnele,kugelfisch,schwertfisch,sardine,hering,aal,auster",
     "anglerfisch,narwal,koralle,seegurke,krill,mantarochen,pottwal,plankton,anemone/seeanemone,nautilus,laternenfisch,schleimaal,seeotter,mondfisch,belugawal/beluga,hammerhai,walhai,sepia,seehase,fangschreckenkrebs,eishai,schnabelwal",
   ]},
-  { q: "Ein Insekt oder Krabbeltier", p: "tiere", t: [
+  { q: "Ein Insekt oder Krabbeltier", p: "tiere", h: "weissling spinner zikade käfer fliege mücke wespe biene spinne falter schrecke wanze laus ameise motte schmetterling schabe zecke milbe raupe libelle hummel", t: [
     "biene,ameise,fliege,spinne",
     "mücke/schnake,schmetterling,käfer,marienkäfer,wespe",
     "heuschrecke/grashüpfer,libelle,hummel,raupe,motte,kakerlake,zecke,schabe,schnecke,nacktschnecke",
@@ -111,7 +111,7 @@ window.FUNDSTUECK_PROMPTS = [
     "budapest,dublin,helsinki,ottawa,canberra,kairo,ankara,neu-delhi/delhi,buenos aires,bangkok,seoul,reykjavik,islamabad,kuala lumpur,singapur,bukarest,sofia,belgrad,zagreb,sarajevo,kiew,kyjiw,minsk,valletta,nikosia,luxemburg,monaco,andorra la vella,edinburgh",
     "ulaanbaatar/ulan bator,thimphu,ouagadougou,wellington,vaduz,tallinn,riga,vilnius,ljubljana,bratislava,tirana,skopje,podgorica,kischinau/chisinau,taschkent,nairobi,lima,quito,montevideo,hanoi,manila,jakarta,astana,bischkek,windhoek,dakar,accra",
   ]},
-  { q: "Ein Berg oder Gebirge", p: "natur", t: [
+  { q: "Ein Berg oder Gebirge", p: "natur", h: "berg horn spitze stock gebirge kogel kofel gipfel", t: [
     "alpen,mount everest/everest,matterhorn",
     "zugspitze,mont blanc,himalaya,eiger,rigi,pilatus",
     "kilimandscharo,rocky mountains/rockies,anden,brocken,säntis,jungfrau,pyrenäen,dolomiten,piz palü,dom,monte rosa",
@@ -132,56 +132,56 @@ window.FUNDSTUECK_PROMPTS = [
     "laubfrosch,smaragd,krokodil,eidechse,raupe,hulk,shrek,pesto,petersilie,minze,heuschrecke,tannenbaum,leguan,schildkröte,schlange,papagei,kleeblatt,zucchini,sellerie,rosenkohl,lauch,weihnachtsbaum,tanne,grashüpfer,notausgang,rettungszeichen,die grünen,flasche",
     "jade,malachit,chlorophyll,absinth,matcha,laubheuschrecke,giftgrün,grünspan,gottesanbeterin,peridot,kaktus,flaschenglas,smaragdeidechse,notausgangschild,algen,billardtisch,greenscreen,kryptonit",
   ]},
-  { q: "Etwas, das man im Bad findet", p: "alltag", t: [
+  { q: "Etwas, das man im Bad findet", p: "alltag", h: "seife bürste tuch creme schrank spiegel", t: [
     "zahnbürste,dusche,toilette/wc/klo,handtuch",
     "seife,badewanne,spiegel,zahnpasta,waschbecken,shampoo,spülung,wanne,lavabo",
     "föhn/haartrockner,klopapier/toilettenpapier,kamm,haarbürste,duschgel,rasierer,deo,wc-papier,badvorleger,bürste,deodorant,schminke,make-up,watte,mülleimer,abfalleimer",
     "badematte,wattestäbchen,nagelschere,bademantel,waage,creme,parfüm,zahnseide,schwamm,mundwasser,waschlappen,schaumbad,badezusatz,badebombe,bodylotion,haargel,wasserhahn,heizung,handtuchhalter,spiegelschrank,badezimmerschrank,fenster,lüftung",
     "pinzette,bimsstein,klobürste,duschvorhang,rasierschaum,wattepads,haargummi,lockenwickler,badesalz,badeente/quietscheente,lüfter,abfluss,fliesen,medizinschrank,pömpel/saugglocke,dampfglätter,epilierer,zungenschaber",
   ]},
-  { q: "Etwas in der Küche", p: "alltag", t: [
+  { q: "Etwas in der Küche", p: "alltag", h: "messer löffel gabel topf pfanne schüssel maschine brett schrank sieb reibe kocher schäler", t: [
     "kühlschrank,herd,messer,teller",
     "topf,pfanne,löffel,gabel,backofen/ofen,spülmaschine/geschirrspüler,spüle,spülbecken,becher",
     "mikrowelle,wasserkocher,kaffeemaschine,tasse,glas,schneidebrett,toaster,kochtopf,bratpfanne,wok,pfannenwender,suppenkelle,käsereibe,schäler,brett,pürierstab,stabmixer,küchenmaschine,waage,küchenwaage",
     "schneebesen,sieb,reibe,mixer,kelle,dosenöffner,korkenzieher,nudelholz,spatel,schüssel,tiefkühler,geschirrtuch,topflappen,ofenhandschuh,schürze,mülleimer,abfalleimer,gefrierschrank,schrank,schublade,tisch,stühle,wasserhahn,nespresso,airfryer,heissluftfritteuse,flaschenöffner,backblech,essen,gewürze",
     "knoblauchpresse,mörser,salatschleuder,eierschneider,zitruspresse,schaumkelle,dampfgarer,thermometer,trichter,teigschaber,sparschäler,pizzaschneider,eieruhr,brotkasten,dunstabzug,wiegemesser,spätzlepresse,raclettegerät",
   ]},
-  { q: "Etwas in einer Schultasche", p: "alltag", t: [
+  { q: "Etwas in einer Schultasche", p: "alltag", h: "stift stifte heft buch block ordner mappe lineal flasche dose", t: [
     "heft,buch,stift,federmäppchen/etui",
     "bleistift,radiergummi,lineal,znüni/pausenbrot,trinkflasche,kugelschreiber,kuli,füllfederhalter,gummi,mäppchen",
     "spitzer,schere,kleber/leim,taschenrechner,füller,block,ordner,hausaufgaben,znünibox,brotdose,brotbox,flasche,wasser,banane,mappe,schnellhefter,collegeblock,laptop,tablet,ipad",
     "zirkel,geodreieck,farbstifte/buntstifte,textmarker,handy,schlüssel,agenda,turnsack/sportbeutel,wachsmalstifte,filzstifte,schulbuch,hausaufgabenheft,turnzeug,sportzeug,turnschuhe,regenschirm,jacke,pullover,geld,portemonnaie,busticket,monatskarte",
     "tintenpatrone,tintenkiller,post-it,winkelmesser,flöte,sportschuhe,regenjacke,taschentuch,apfel,kopfhörer,usb-stick,klammer,locher,karteikarten,vokabelheft,notenheft",
   ]},
-  { q: "Ein Möbelstück", p: "alltag", t: [
+  { q: "Ein Möbelstück", p: "alltag", h: "tisch stuhl schrank regal bett sofa sessel kommode bank hocker liege", t: [
     "tisch,stuhl,bett,sofa/couch",
     "schrank,regal,sessel,kommode,esstisch",
     "schreibtisch,nachttisch,hocker,bank,kleiderschrank,bücherregal,beistelltisch,nachttischchen,fernsehtisch,tv-möbel,liegestuhl,hochbett,kinderbett",
     "vitrine,sideboard,schaukelstuhl,liege,hängematte,garderobe,couchtisch,etagenbett,sitzsack,spiegel,lampe,teppich,kissen,schuhschrank,bürostuhl,drehstuhl,hochstuhl,klappstuhl,gartenstuhl,kiste,schminktisch,frisiertisch",
     "chaiselongue,sekretär,ottomane,paravent,truhe,konsole,récamiere,futon,schemel,buffet,anrichte,frisierkommode,stehpult,wiege,hollywoodschaukel,klappbett/schrankbett",
   ]},
-  { q: "Ein Beruf", p: "alltag", t: [
+  { q: "Ein Beruf", p: "alltag", h: "arzt ärztin lehrer lehrerin meister meisterin händler händlerin techniker technikerin fachfrau fachmann ingenieur ingenieurin pfleger pflegerin fahrer fahrerin macher macherin bauer bäuerin schmied berater beraterin verkäufer verkäuferin wart manager managerin assistent assistentin kaufmann kauffrau mechaniker mechanikerin zeichner zeichnerin designer designerin therapeut therapeutin wissenschaftler polizist polizistin koch köchin bäcker bäckerin", t: [
     "arzt/ärztin,lehrer/lehrerin,polizist/polizistin",
     "bäcker,feuerwehrmann/feuerwehr,koch,friseur/coiffeur,pilot,pflegefachfrau/krankenschwester/pfleger,polizei,feuerwehrfrau,köchin,pilotin,anwältin,maurer,bauarbeiter,sanitär,klempner,installateur,zimmermann,automechaniker,tierärztin",
     "anwalt,ingenieur,informatiker/programmierer,mechaniker,schreiner/tischler,verkäufer,bauer/landwirt,elektriker,wissenschaftler,forscher,softwareentwickler,buchhalter,bankangestellter,kassierer,kellner,barkeeper,putzfrau,reinigungskraft,postbote,fahrer,busfahrer,taxifahrer,lastwagenfahrer,soldat,matrose,astronaut,schauspieler,sänger,musiker,künstler,schriftsteller,autor,kellnerin,friseurin,coiffeuse",
     "tierarzt,zahnarzt,architekt,journalist,maler,gärtner,metzger/fleischer,briefträger/pöstler,richter,apotheker,banker,fotograf,designer,chirurg,rettungssanitäter,sekretärin,bibliothekar,fischer,bergmann,manager,chef,präsident,fussballer,fussballspieler,sportler,youtuber,influencer,tierpfleger,bademeister,dj,psychologe,therapeut,pfarrer,priester,florist,kfz-mechatroniker,detailhandelsfachfrau,kaufmann,kauffrau,polymechaniker,fachfrau gesundheit,fage,lehrling,schneider",
     "schornsteinfeger/kaminfeger,hufschmied,orgelbauer,glaser,sommelier,lokführer,imker,bestatter,dachdecker,goldschmied,uhrmacher,steinmetz,böttcher,seiler,förster,archäologe,dolmetscher,lektor,hebamme,kammerjäger,souffleur,zahntechniker,optiker,hörgeräteakustiker",
   ]},
-  { q: "Etwas mit Rädern", p: "alltag", t: [
+  { q: "Etwas mit Rädern", p: "alltag", h: "wagen auto bahn mobil roller karre", t: [
     "auto,fahrrad/velo,bus",
     "zug,motorrad,lastwagen/lkw,traktor,skateboard,rad,lieferwagen,eisenbahn,töff,mofa",
     "roller/trottinett,kinderwagen,einkaufswagen,inlineskates/rollschuhe,rollstuhl,tram/strassenbahn,koffer,inliner,buggy,wohnwagen,taxi,krankenwagen,ambulanz,polizeiauto,rollkoffer",
     "wohnmobil,anhänger,schubkarre,bagger,flugzeug,go-kart,dreirad,einrad,bürostuhl,rollator,spielzeugauto,wagen,leiterwagen,bollerwagen,limousine,jeep,rasenmäher,mülltonne,hoverboard,e-scooter,bulldozer,gabelstapler,quad,uhr",
     "segway,draisine,kutsche,seifenkiste,rikscha,mähdrescher,hubwagen,laufrad,bobbycar,rollbrett,feuerwehrauto,hamsterrad,riesenrad,schreibmaschine,spinnrad,mühle,töpferscheibe,glücksrad,uhrwerk",
   ]},
-  { q: "Eine Sportart", p: "freizeit", t: [
+  { q: "Eine Sportart", p: "freizeit", h: "ball lauf laufen sport springen schwimmen rennen kampf ringen reiten fahren schiessen", t: [
     "fussball/fußball,tennis,schwimmen",
     "basketball,volleyball,handball,ski/skifahren,eishockey,joggen/laufen,hockey,velofahren,taekwondo,geräteturnen",
     "golf,radfahren,reiten,turnen,boxen,tischtennis,badminton,klettern,yoga,langlauf,kanu,kajak,federball,pingpong,darts,billard,bowling,springreiten,formel 1,motorsport,bogenschiessen,skateboarden,kegeln",
     "rudern,segeln,surfen,fechten,judo,karate,curling,rugby,baseball,snowboard,leichtathletik,rhythmische gymnastik,tauchen,marathon,american football,football,bob,eiskunstlauf,schlittschuhlaufen,schach,e-sport,fitness,crossfit,gewichtheben,mma,kickboxen,trampolin,tanzen",
     "schwingen,hornussen,unihockey/floorball,lacrosse,cricket,biathlon,sepak takraw,kabaddi,polo,wasserball,squash,bobfahren,skeleton,rodeln,kanupolo,faustball,ringen,sumo,parkour,bouldern,triathlon,orientierungslauf,jai alai,quidditch",
   ]},
-  { q: "Ein Musikinstrument", p: "freizeit", t: [
+  { q: "Ein Musikinstrument", p: "freizeit", h: "flöte horn trommel gitarre geige pfeife orgel harfe harmonika pauke bass phon fon", t: [
     "gitarre,klavier,schlagzeug",
     "geige/violine,flöte,trompete,keyboard,piano,flügel,trommel,drums",
     "saxophon,blockflöte,bass,cello,harfe,mundharmonika,klarinette,posaune,horn,saxofon,schwyzerörgeli",
@@ -195,21 +195,21 @@ window.FUNDSTUECK_PROMPTS = [
     "tauchen,paddeln,kitesurfen,joggen,federball,grillen,eingraben,wellenreiten,yoga,stand up paddling/sup,rennen,fussball spielen,braun werden,bräunen,sonnenbrand,graben,fotos machen,planschen,spielen,trinken,feiern,party,sport,jetski",
     "bodyboarding,windsurfen,drachen steigen lassen,strandgut sammeln,sonnenuntergang schauen,sandskulptur,boccia,muscheltauchen,krebse fangen,flaschenpost,wattwandern,kitzeln,meditieren,beachsoccer,metalldetektor,strand putzen",
   ]},
-  { q: "Ein Brettspiel oder Kartenspiel", p: "freizeit", t: [
+  { q: "Ein Brettspiel oder Kartenspiel", p: "freizeit", h: "spiel poker schach jass quartett domino", t: [
     "monopoly,schach,uno",
     "mensch ärgere dich nicht/eile mit weile,scrabble,jass,poker,memory,blackjack,solitär",
     "siedler von catan/catan,dame,risiko,cluedo,mühle,backgammon,solitaire,skat,patience,die siedler,pictionary,wer ist es,vier gewinnt,schiffe versenken,domino,jenga",
     "carcassonne,activity,tabu,trivial pursuit,stratego,phase 10,dixit,codenames,ligretto,schwarzer peter,rommé,twister,dog,elfer raus,quartett,exploding kittens,dobble,das spiel des lebens,labyrinth,hotel,uno flip",
     "go,mahjong,azul,wingspan,ticket to ride/zug um zug,pandemie,agricola,doppelkopf,bridge,canasta,mau mau,halma,stadt land fluss,kniffel/yahtzee,blokus,terraforming mars,splendor,kingdomino,the mind,6 nimmt,wizard,schafkopf,piatnik",
   ]},
-  { q: "Etwas zum Anziehen", p: "freizeit", t: [
+  { q: "Etwas zum Anziehen", p: "freizeit", h: "hose jacke hemd schuh schuhe mantel rock kleid mütze socken shirt pulli pullover weste anzug stiefel handschuhe unterwäsche", t: [
     "hose,t-shirt,pullover,jacke",
     "schuhe,socken,jeans,kleid,mütze,hemd,pulli,kapuzenpulli,turnschuhe,sneaker,flip flops,shirt",
     "rock,schal,handschuhe,mantel,unterhose,shorts,hoodie,stiefel,finken,pantoffeln,kappe,hut,unterwäsche,boxershorts,bh,schlafanzug,bademantel,blazer,strickjacke",
     "krawatte,gürtel,bluse,weste,anzug,pyjama,leggings,sandalen,badehose,bikini,cap/baseballcap,strumpfhose,badeanzug,poloshirt,regenjacke,fleecejacke,uniform,schürze",
     "fliege,poncho,kimono,sari,dirndl,lederhose,tracht,frack,smoking,overall,latzhose,cardigan,rollkragenpullover,sturmhaube,stulpen,kniestrümpfe,gamaschen,turban,sombrero,kilt,tunika,zylinder,baskenmütze,crocs,espadrilles",
   ]},
-  { q: "Etwas, das man an Weihnachten sieht", p: "wissen", t: [
+  { q: "Etwas, das man an Weihnachten sieht", p: "wissen", h: "baum kugel stern kerze plätzchen lied lieder markt geschenk karte schmuck", t: [
     "weihnachtsbaum/tannenbaum/christbaum,geschenke,schnee",
     "weihnachtsmann/samichlaus,kerzen,lichterkette,krippe,adventskranz,baum,nikolaus,rudolph,lichter",
     "kugeln/christbaumkugeln,stern,engel,plätzchen/guetzli/kekse,rentier,schneemann,adventskalender,deko,dekoration,jesus,maria,josef,hirten,esel,ochse",
@@ -223,77 +223,77 @@ window.FUNDSTUECK_PROMPTS = [
     "der wolf und die sieben geißlein/sieben geißlein,das tapfere schneiderlein,die kleine meerjungfrau,schneeweißchen und rosenrot,tischlein deck dich,des kaisers neue kleider,däumelinchen,hans im glück,der rattenfänger von hameln,rattenfänger,goldmarie,pechmarie,die prinzessin auf der erbse",
     "das hässliche entlein,die schneekönigin,der eisenhans,brüderchen und schwesterchen,die sterntaler,das mädchen mit den schwefelhölzern,die gänsemagd,jorinde und joringel,sechse kommen durch die ganze welt,könig drosselbart,der süße brei,allerleirauh,das blaue licht,die zertanzten schuhe,rübezahl,baba jaga,aladin,ali baba",
   ]},
-  { q: "Ein Planet oder Himmelskörper", p: "wissen", t: [
+  { q: "Ein Planet oder Himmelskörper", p: "wissen", h: "stern planet mond komet galaxie nebel", t: [
     "mars,erde,sonne,mond",
     "jupiter,saturn,venus,merkur",
     "uranus,neptun,pluto,komet,stern,meteor,galaxie,andromedagalaxie,nebel,supernova,satellit,raumstation,iss,nordstern",
     "asteroid,polarstern,sirius,halleyscher komet,meteorit,milchstraße,andromeda,schwarzes loch,kuipergürtel,asteroidengürtel,zwergplanet,exoplanet,roter zwerg,sternbild,orion,grosser wagen,kleiner wagen",
     "ceres,eris,makemake,haumea,titan,europa,io,ganymed,kallisto,enceladus,phobos,deimos,triton,charon,beteigeuze,alpha centauri,proxima centauri,vega,rigel,quasar,pulsar,neutronenstern,weißer zwerg,oumuamua,vesta",
   ]},
-  { q: "Eine Farbe", p: "wissen", t: [
+  { q: "Eine Farbe", p: "wissen", h: "rot blau grün gelb grau braun weiss schwarz lila rosa orange violett türkis", t: [
     "rot,blau,grün,gelb",
     "schwarz,weiß,orange,lila/violett,rosa/pink",
     "braun,grau,türkis,gold,silber,beige,himmelblau,dunkelrot,hellgrün,dunkelgrün,mintgrün,creme,senfgelb",
     "magenta,bordeaux/weinrot,olivgrün/oliv,dunkelblau/marineblau,hellblau,ocker,cyan,lachs,flieder,mint,khaki,apricot,pfirsich,karminrot,scharlachrot,smaragdgrün,azurblau,neongrün,neongelb",
     "indigo,zinnoberrot,karmin,purpur,petrol,ultramarin,umbra,siena,elfenbein,taupe,chartreuse,aubergine,cerulean/coelinblau,anthrazit,koralle,senf,smaragd,bronze,kupfer,altrosa,mauve,lavendel,schiefer",
   ]},
-  { q: "Etwas, das man in der Schule lernt", p: "wissen", t: [
+  { q: "Etwas, das man in der Schule lernt", p: "wissen", h: "kunde lehre rechnen unterricht sprache", t: [
     "mathe/mathematik,deutsch,lesen,schreiben",
     "englisch,rechnen,französisch,geschichte,geografie/erdkunde,biologie,bio",
     "physik,chemie,sport/turnen,musik,zeichnen/kunst,informatik,bildnerisches gestalten,textiles gestalten,politik,sozialkunde,prozentrechnen,rechtschreibung,aufsatz",
     "latein,einmaleins,bruchrechnen,grammatik,vokabeln,religion/ethik,wirtschaft,schwimmen,italienisch,spanisch,natur und technik,nmg,mensch und umwelt,lebenskunde,tastaturschreiben,freundschaft,teamwork,respekt,pünktlichkeit,disziplin",
     "trigonometrie,geometrie,algebra,photosynthese,satz des pythagoras/pythagoras,periodensystem,fotosynthese,zehnfingersystem,erste hilfe,handarbeit/werken,stricken,programmieren,rhetorik,philosophie,statistik,kantone,gedichte,schönschrift,flöte spielen",
   ]},
-  { q: "Ein berühmtes Bauwerk", p: "wissen", t: [
+  { q: "Ein berühmtes Bauwerk", p: "wissen", h: "turm brücke dom kirche schloss burg palast tempel kathedrale tor mauer statue kloster", t: [
     "eiffelturm,pyramiden,chinesische mauer",
     "kolosseum,freiheitsstatue,big ben,schiefer turm von pisa/pisa,taj mahal,reichstag,weisses haus",
     "brandenburger tor,schloss neuschwanstein/neuschwanstein,burj khalifa,golden gate bridge,kölner dom,empire state building,sydney opera house/oper sydney,oper von sydney,arc de triomphe,cristo redentor,roter platz,basilius-kathedrale,vatikan,sixtinische kapelle,buckingham palace,london eye,tower of london",
     "akropolis,sagrada familia,stonehenge,machu picchu,petersdom,tower bridge,kreml,louvre,triumphbogen,notre-dame,christusstatue,kapellbrücke,schloss schönbrunn,schönbrunn,fraumünster,bundeshaus,chillon,matterhorn,rheinfall,hoover-damm,mount rushmore,verbotene stadt,blaue moschee,manneken pis,space needle,cn tower,petronas towers",
     "angkor wat,petra,alhambra,hagia sophia,chichén itzá,burj al arab,atomium,sphinx,potala-palast,parthenon,westminster abbey,flatiron building,chrysler building,pantheon,zytglogge,grossmünster,berliner fernsehturm/fernsehturm,elbphilharmonie,hundertwasserhaus,stephansdom,uluru,moai",
   ]},
-  { q: "Etwas, das Geräusche macht", p: "alltag", t: [
+  { q: "Etwas, das Geräusche macht", p: "alltag", h: "glocke alarm maschine sirene hupe wecker", t: [
     "wecker,hund,handy,auto",
     "klingel,radio,baby,glocke,trommel,sirene,bellen,katze,türklingel,schlagzeug,uhr,tv,lautsprecher,gitarre",
     "vogel,donner,hupe,staubsauger,fernseher,wind,regen,musik,klavier,trompete,pfeife,trillerpfeife,föhn,waschmaschine,hammer,motorrad,helikopter,kuh,hahn,ente,löwe,menschen,kinder,lehrer,schnarchen",
     "kirchenglocke,rasenmäher,bohrmaschine,kuckucksuhr,tür,kühlschrank,zug,flugzeug,mixer,feuerwerk,rauchmelder,feueralarm,alarm,mikrowelle,drucker,tastatur,meer,bach,wasserfall,furz,pups,magen,lachen,schreien,singen,klatschen,wellen",
     "wasserkocher,kettensäge,grille,frosch,specht,dampflok,presslufthammer,triangel,quietscheente,kastagnetten,windspiel,metronom,laubbläser,schreibmaschine,heizung,kaffeemaschine,popcorn",
   ]},
-  { q: "Etwas, das man im Wald findet", p: "natur", t: [
+  { q: "Etwas, das man im Wald findet", p: "natur", h: "pilz pilze beere beeren baum bäume vogel käfer moos farn zapfen", t: [
     "baum,pilz,tannenzapfen,blätter/laub",
     "reh,fuchs,moos,eichhörnchen,ast,beeren,bär,vögel,hasen,blumen",
     "hirsch,wildschwein,ameisenhaufen,stein,specht,eichel,farn,bach,spinne,stöcke,zweige,holz,baumstamm,fluss,weg,wanderweg,wanderer,spaziergänger,waldhütte,zelt,lagerfeuer,heidelbeeren,brombeeren,himbeeren,erdbeeren,insekten,ameisen,käfer,würmer",
     "kastanie,dachs,eule,bärlauch,hochsitz,brennnessel,waldweg,picknickplatz,hütte,lichtung,igel,schlangen,frösche,kröten,elch,feen,rinde,erde,dreck,pfützen,müll,dornen,efeu,förster,jäger,grillstelle,bank,waldbank",
     "fliegenpilz,steinpilz,flechten,luchs,marder,feuersalamander,hirschkäfer,baumstumpf,harz,totholz,trüffel,waldmeister,wolf,kreuzotter,blindschleiche,auerhahn,feuerstelle,quelle,zecke,schwamm",
   ]},
-  { q: "Ein Wetterphänomen", p: "natur", t: [
+  { q: "Ein Wetterphänomen", p: "natur", h: "regen sturm schnee wind nebel gewitter hagel frost hitze", t: [
     "regen,schnee,sonne,gewitter",
     "sturm,wind,nebel,hagel,blitz,donner,sonnenschein,sonnig,bewölkt,windig,schneeregen,neblig,niesel",
     "regenbogen,tornado,hitze,frost,glatteis,wolken,eis,kälte,hochwasser",
     "hurrikan/orkan,föhn,graupel,tau,raureif,nieselregen,schneesturm,dürre,hitzewelle,überschwemmung,schwül,bedeckt,schauer,platzregen,wolkenbruch,starkregen,heiss,warm,kalt,eisig,smog,dunst,tsunami,lawine,brise",
     "monsun,taifun,zyklon,blizzard,sandsturm,wasserhose,polarlicht,halo,morgenrot,eisregen,inversion,sonnenhalo,kugelblitz,elmsfeuer,fata morgana,bise,mistral,schirokko,el niño,hochnebel,polarwirbel",
   ]},
-  { q: "Etwas, das stinkt", p: "alltag", t: [
+  { q: "Etwas, das stinkt", p: "alltag", h: "käse socken müll mist abfall tonne", t: [
     "socken,müll/abfall,furz/pupsen,käse",
     "toilette/klo,kuh/mist,schweiß,mundgeruch,fisch,füsse,kacke,mülleimer,stinkkäse,eier,achseln,hund",
     "stinktier,zwiebel,knoblauch,abgas,zigarette/rauch,kanalisation/gully,windel,katzenklo,baby,kuhmist,abfluss,rosenkohl,kompost,verdorbenes essen,saure milch,schuhe,turnsack,sportsachen,bruder,schwester",
     "mülltonne,turnschuhe,faule eier,gülle,biomüll,schimmel,durian,hering,schwefel,papa,teenager,benzin,essig,parfüm,jungs,bauernhof,schwein,ziege,bock,biotonne,tote maus,leiche",
     "surströmming,limburger,rafflesia,wanze,stinkwanze,bandeirante,ammoniak,buttersäure,fäulnis,silage,kläranlage,leichenblume,stinkmorchel,kohl,harzer,natto,vergorener hai,tofu/stinktofu",
   ]},
-  { q: "Etwas Rundes", p: "alltag", t: [
+  { q: "Etwas Rundes", p: "alltag", h: "ball kugel scheibe ring reifen münze teller", t: [
     "ball,kreis,sonne,mond",
     "teller,rad,uhr,münze,pizza,apfel,fussball,planet,dvd,schallplatte",
     "orange,erde,ring,knopf,kugel,cd,donut,pfannkuchen,blase,augapfel,kopf,schüssel,tasse,lenkrad,dartscheibe,traube,kirsche,heidelbeere,tomate,melone,zwiebel,ei,kuchen,torte,lolli",
     "reifen,linse,murmel,keks,perle,auge,lupe,trommel,globus,frisbee,tablette,bonbon,olive,zitrone,limette,pfirsich,pflaume,pille,tisch,spiegel,fenster,bullauge,gullydeckel,kreisverkehr,brille,käse,salami",
     "kreisel,hula-hoop,kompass,mandala,riesenrad,kanaldeckel,ufo,seifenblase,tamburin,käselaib,sombrero,zielscheibe,rettungsring,linsensuppe,kuppel,ohrring,erbse,blutkörperchen,bagel",
   ]},
-  { q: "Etwas, das man sammelt", p: "freizeit", t: [
+  { q: "Etwas, das man sammelt", p: "freizeit", h: "karten marken münzen figuren steine aufkleber sticker bilder", t: [
     "briefmarken,münzen,karten/sammelkarten",
     "steine,muscheln,pokémon karten/pokemon,stickers/sticker,panini bilder/panini,aufkleber,kristalle,platten,cds,dvds,spielzeug,puppen,barbies",
     "bücher,schallplatten,figuren,lego,autos/modellautos,bierdeckel,actionfiguren,teddybären,plüschtiere,matchbox,hot wheels,kunst,bilder,gemälde,antiquitäten,schuhe,taschen,handtaschen,parfüm,magnete,kühlschrankmagnete,buttons,teekannen,löffel,fingerhüte",
     "postkarten,uhren,kronkorken,mineralien,autogramme,comics,kuscheltiere,schlüsselanhänger,sneaker,wein,whisky,streichholzschachteln,trikots,fussballtrikots,videospiele,games,funko pops,gummienten,freunde,geld,cumulus,superpunkte,pfand,flaschen,überraschungseier,ü-eier",
     "fossilien,schmetterlinge,ansichtskarten,zuckertütchen,pins,flaschendeckel,überraschungseierfiguren/ü-ei figuren,tassen,schneekugeln,kugelschreiber,fahrkarten,glasperlen,meilen,punkte,erinnerungen,staub,kassetten,vinyl,taschenmesser,teebeutel",
   ]},
-  { q: "Eine Blume", p: "natur", t: [
+  { q: "Eine Blume", p: "natur", h: "blume rose lilie nelke glocke glöckchen kraut veilchen tulpe orchidee aster mohn", t: [
     "rose,tulpe,sonnenblume",
     "gänseblümchen,lilie,orchidee,löwenzahn,narzisse/osterglocke,glockenblume,butterblume,hahnenfuss,mohnblume",
     "veilchen,nelke,mohn,lavendel,margerite,vergissmeinnicht,schneeglöckchen,krokus,primel,schlüsselblume,hyazinthe,jasmin,lotusblume,kirschblüte,blüte",
@@ -307,7 +307,7 @@ window.FUNDSTUECK_PROMPTS = [
     "aquaman,green lantern,black widow,ant-man,doctor strange,magneto,venom,lex luthor,harley quinn,gamora,darkseid,punisher,ghost rider,blade,hellboy,invincible,homelander,mr. incredible,megamind,dr. doom",
     "hawkeye,daredevil,shazam,cyborg,silver surfer,galactus,ultron,green goblin,mystique,storm,cyclops,bane,riddler,two-face,poison ivy,scarlet witch,vision,groot,rocket,doctor doom,red skull,kingpin,raven",
   ]},
-  { q: "Etwas, das man im Supermarkt kauft", p: "essen", t: [
+  { q: "Etwas, das man im Supermarkt kauft", p: "essen", h: "brot käse wurst saft milch mittel papier mehl salat", t: [
     "milch,brot,eier,obst",
     "käse,butter,nudeln,gemüse,wasser,fleisch,früchte,kartoffeln,karotten,rüebli,zwiebeln,tomaten,pasta,cornflakes,poulet,hähnchen,huhn,rindfleisch,hackfleisch,würste,wurst,cervelat,speck,schinken",
     "joghurt,reis,schokolade,toilettenpapier/klopapier,äpfel,bananen,chips,fisch,thunfisch,bohnen,suppe,kekse,guetzli,süssigkeiten,kuchen,eis,glace,saft,mineralwasser,cola,bier,wein,tee,salz,öl,olivenöl,ketchup,mayo,mayonnaise,marmelade,konfitüre,nutella,erdnussbutter",
@@ -328,14 +328,14 @@ window.FUNDSTUECK_PROMPTS = [
     "planschen,segeln,rudern,wasserbomben,wasserpistole,kaffee machen,eiswürfel,löschen,angeln,kühlen,gurgeln,verdünnen,verdampfen,wasserkraft,schwimmbad füllen,pool füllen,wasserfarben malen,malen,aquarell,schlittschuhlaufen,mischen",
     "aquarell malen,strom erzeugen,bewässern,dampf,taufe,kneipp,eislaufen,kristalle züchten,flaschenpost,wasserskulptur,seifenblasen,gefrieren,verdunsten,ölen,wasserrad,wasserski,flossen,hydrokultur,aquaponik",
   ]},
-  { q: "Etwas Kaltes", p: "natur", t: [
+  { q: "Etwas Kaltes", p: "natur", h: "schnee frost wasser", t: [
     "eis,schnee,kühlschrank,winter",
     "eiswürfel,glace/speiseeis,antarktis/südpol,nordpol,gefrierschrank,wind,tiefkühler,wassereis,slush,kaltes getränk",
     "gletscher,frost,eisbär,pinguin,iglu,hagel,kaltes wasser,arktis,wasser,milch,bier,bise,das meer,weltraum,füsse,hände,nase,wetter,regen,schneeflocke,tiefkühlerbsen,kühlpack,berg,mount everest",
     "eiszapfen,eiskaffee,eisschrank,trockeneis,kühlakku,smoothie,gazpacho,metall,schneemann,eisberg,alaska,kanada,island,norwegen,erkältung,schnupfen,grippe,ex,herz,dusche,stein,marmor,fliesen,boden,morgen,nacht,dezember,januar,geist,leiche,gefrorener joghurt,frozen yogurt",
     "flüssiger stickstoff,absoluter nullpunkt,weltall,permafrost,sibirien,raureif,hagelkorn,kaltschale,eistee,sorbet,kalte füße,granita,kryotherapie,kühlhaus,pluto,eisheiligen,grönland,jakutsk",
   ]},
-  { q: "Etwas mit Flügeln", p: "tiere", t: [
+  { q: "Etwas mit Flügeln", p: "tiere", inc: [9,11,67], h: "vogel flügel flieger flugzeug", t: [
     "vogel,flugzeug,schmetterling",
     "engel,biene,fliege,drache,fledermaus,adler,jet,eule,papagei,ente,strauss",
     "libelle,mücke,marienkäfer,hubschrauber,windmühle,wespe,pegasus,käfer,helikopter,segelflugzeug,gleiter,chicken wings,pouletflügeli,krankenhaus,gebäude,schloss,theater,bühne,konzertflügel",
@@ -356,133 +356,133 @@ window.FUNDSTUECK_PROMPTS = [
     "mohn,radieschen,rote beete/randen,johannisbeere,granatapfel,fliegenpilz,feuerlöscher,rubin,hummer,krebs,lava,ziegelstein,teppich,clownnase",
     "rotkohl,koralle,zinnober,rotfuchs,flamingo,kardinal,mars,rotes meer,sonnenuntergang,abendrot,rubin,granat,rost,rote linie,tomatensauce,erdbeermarmelade,feuersalamander,rote liste,ferrari,mario",
   ]},
-  { q: "Eine Hunderasse", p: "tiere", t: [
+  { q: "Eine Hunderasse", p: "tiere", h: "pudel hund terrier spaniel retriever schnauzer pinscher dogge spitz collie schäferhund bracke laufhund sennenhund", t: [
     "labrador,schäferhund/deutscher schäferhund,golden retriever",
     "dackel,pudel,chihuahua,mops,husky,bernhardiner,dalmatiner",
-    "beagle,bulldogge/französische bulldogge,boxer,rottweiler,dobermann,border collie,jack russell,yorkshire terrier,berner sennenhund,cocker spaniel,malteser,shih tzu",
-    "corgi,dogge,windhund,greyhound,collie,pinscher,schnauzer,spitz,pomeranian,akita,shiba inu,appenzeller,entlebucher,weimaraner,bichon,australian shepherd,havaneser,neufundländer",
-    "basenji,borzoi,saluki,whippet,pekinese,sharpei/shar pei,chow chow,dogo argentino,leonberger,landseer,mastiff,puli,komondor,xoloitzcuintle,afghane,bloodhound,basset,papillon,lhasa apso,samojede,kuvasz,eurasier,ridgeback",
+    "beagle,bulldogge/französische bulldogge,boxer,rottweiler,dobermann,border collie,jack russell,yorkshire terrier,berner sennenhund,cocker spaniel,malteser,shih tzu,billy,porzellan",
+    "corgi,dogge,windhund,greyhound,collie,pinscher,schnauzer,spitz,pomeranian,akita,shiba inu,appenzeller,entlebucher,weimaraner,bichon,australian shepherd,havaneser,neufundländer,american bulldog,american eskimo dog,american pit bull terrier,american water spaniel,appenzell mountain dog,australian terrier,berger blanc suisse,berger picard,black russian terrier,blue lacy,blue paul terrier,bohemian shepherd,bolognese,border terrier,boston terrier,brittany,bull and terrier,bull terrier,bulldog,canadian eskimo dog,carolina dog,central asian shepherd dog,chinese imperial dog,cordoba fighting dog,elo,english shepherd,english springer spaniel,englischer toy terrier,english white terrier,star mountain dog,brasilianische reihe,französischer spaniel,deutscher spaniel,grand anglo-français blanc et noir,grand anglo-français blanc et orange,große pyrenäen,hare indian dog,hokkaido,irish terrier,jack russell terrier,kai ken,kerry blue terrier,king charles spaniel,king shepherd,labrador retriever,manchester terrier,moskauer wachhund,neufundland,norfolk terrier,old english terrier,polnischer jagdhund,portugiesischer zeiger,pyrenäen-hirte,rat terrier,russell terrier,russischer spaniel,russischer tracker,spanischer hund,scottish terrier,italienisches segment,skye terrier,sporting lucas terrier,talbot,teddy roosevelt terrier,toy fox terrier,tiroler jagdhund,west highland white terrier,weißer hirte,wire fox terrier",
+    "basenji,borzoi,saluki,whippet,pekinese,sharpei/shar pei,chow chow,dogo argentino,leonberger,landseer,mastiff,puli,komondor,xoloitzcuintle,afghane,bloodhound,basset,papillon,lhasa apso,samojede,kuvasz,eurasier,ridgeback,affenpinscher,afghan hound,aidi,airedale terrier,akbash dog,alano español,alaskan klee kai,alaskan malamute,alpine dachsbracke,alpine spaniel,american foxhound,american hairless terrier,american staffordshire terrier,anglo-français de petite vénerie,ariege pointer,ariegeois,armant,armenian gampr dog,artois hound,australian cattle dog,australian kelpie,australian silky terrier,australian stumpy tail cattle dog,azawakh,bakharwal dog,barbet,basque shepherd dog,basset artésien normand,basset bleu de gascogne,basset fauve de bretagne,basset hound,bavarian mountain hound,beagle-harrier,beauceron,bedlington terrier,belgian shepherd dog (groenendael),belgian shepherd dog (laekenois),belgian shepherd dog (malinois),bergamasco shepherd,bernese running dog,bernese mountain dog,black and tan coonhound,black and tan virginia foxhound,black norwegian elkhound,boerboel,bouvier des ardennes,bouvier des flandres,boykin spaniel,bracco italiano,braque d'auvergne,braque du bourbonnais,braque du puy,braque francais,braque saint-germain,brazilian terrier,briard,briquet griffon vendéen,broholmer,bruno jura hound,bucovina shepherd dog,bull terrier (miniature),bullenbeisser,bullmastiff,bully kutta,burgos pointer,cairn terrier,canaan dog,cane corso,carpathian shepherd dog,catahoula cur,catalan sheepdog,caucasian shepherd dog,cavalier king charles spaniel,cesky fousek,cesky terrier,chesapeake bay retriever,chien français blanc et noir,chien français blanc et orange,chien français tricolore,chien-gris,chilean fox terrier,chinese chongqing dog,chinese crested dog,chinook,chippiparai,cierny sery,cimarrón uruguayo,cirneco dell'etna,clumber spaniel,combai,coton de tulear,cretan hound,croatian sheepdog,cumberland sheepdog,curly coated retriever,cursinu,cão da serra de aires,cão de castro laboreiro,cão fila de são miguel,dachshund,dalmatian,dandie dinmont terrier,danish swedish farmdog,german hound,bordeauxdogge,drentse patrijshond,drever,dunker,holländischer smoushond,ostsibirische laika,englischer foxhound,englischer setter,englischer wasserspaniel,entlebucher sennenhund,estonian hound,field spaniel,finnischer jagdhund,finnischer lapphund,flat-coated retriever,formosan mountain dog,foxterrier (glatt),gascon saintongeois,deutscher langhaarzeiger,deutsch kurzhaar,german wirehaired pointer,riesenschnauzer,glen of imaal terrier,gordon setter,großer mastiff von borínquen,grand anglo-français tricolore,grand basset griffon vendéen,grand bleu de gascogne,grand griffon vendéen,grosser schweizer sennenhund,grönlandhund,griffon bleu de gascogne,griffon bruxellois,griffon fauve de bretagne,griffon nivernais,hamiltonstövare,hannover hound,harrier,hawaiian poi dog,hovawart,huntaway,hygenhund,ibizan hound,indischer pariahund,irish red and white setter,irish setter,irish water spaniel,irischer wolfshund,istrian coarse-haired hound,istrian shorthaired hound,jagdterrier,jämthund,kaikadi,kanni,karelischer bärenhund,karsthirte,keeshond,kintamani,kishu,kooikerhondje,koolie,koreanischer jindo-hund,kromfohrländer,kurī,kyi-leo,lagotto romagnolo,lakeland terrier,lancashire heeler,lapponischer hirte,große münsterländer,löwchen,mcnab,mexikanischer nackthund,miniatur-foxterrier,zwergpinscher,zwergschnauzer,molossus,montenegrinischer gebirgshund,moskauer wasserhund,gebirgskur,mucuchies,mudhol hound,mudi,new zealand heading dog,norfolk spaniel,norrbottenspets,northern inuit dog,norwegian buhund,norwegischer elchhund,norwegischer lundehund,norwich terrier,old danish pointer,old english sheepdog,otterhound,pachon navarro,paisley terrier,pandikona,parson russell terrier,patterdale terrier,hund von presa canario,mallorquin dam dog,peruanischer nackthund,petit basset griffon vendéen,petit bleu de gascogne,phalène,pharaoh hound,phu quoc ridgeback dog,picardy spaniel,plott hound,podenco canario,pointer (hunderasse),pommersche,pont-audemer spaniel,portugiesischer podengo,portugiesischer wasserhund,posavac hound,pražský krysařík,pudelpointer,pumi,pungsan dog,rafeiro do alentejo,rajapalayam,brazilian tracker,ratonero bodeguero andaluz,redbone coonhound,russisch-europäische laika,saint-usuge spaniel,sapsali,schapendoes,schillerstövare,schipperke,schweizer laufhund,schweizerischer niederlaufhund,scottish deerhound,sealyham terrier,seppala sibirischer schlittenhund,serbian hound,serbian tricolor hound,shetland sheepdog,shikoku,shiloh shepherd dog,silken windhound,singhalesischer hund,sloughi,slowakischer cuvac,slowakischer rauhaariger zeiger,kleiner griechischer haushund,kleine münsterländer,südrussischer ovcharka,southern hound,spanischer wasserhund,italienischer spinone,st. john's wasserhund,stabyhoun,stephens cur,steirischer grobhaarhund,sussex spaniel,schwedischer lapphund,swedish vallhund,tahltan bärenhund,taigan,tamaskan dog,telomian,tenterfield terrier,thai bangkaew dog,tibetan spaniel,tibetan terrier,tornjak,tosa,toy trawler spaniel,siebenbürgerhund,treeing cur,treeing walker coonhound,trigg hound,tweed water spaniel,vizsla,italienischer volpino,welsh sheepdog,welsh springer spaniel,welsh terrier,westsibirische laika,westfälische dachsbracke,wetterhoun,wirehaired pointing griffon,šarplaninac",
   ]},
-  { q: "Ein Tier auf dem Bauernhof", p: "tiere", t: [
+  { q: "Ein Tier auf dem Bauernhof", p: "tiere", h: "kuh schwein huhn schaf ziege pferd rind hahn ente gans", t: [
     "kuh,schwein,huhn",
     "pferd,schaf,ziege,hund,katze,ente",
     "hahn,gans,esel,kalb,ferkel,stier/bulle,pony,lamm,küken",
     "truthahn/pute,kaninchen,maus,ratte,lama,alpaka,ochse,schwalbe,taube,fliege,biene,bauernhofkatze",
     "esel,maultier,wasserbüffel,yak,perlhuhn,wachtel,emu,strauss,storch,schleiereule,mistkäfer,regenwurm,zwergziege,hängebauchschwein,wollschwein,hochlandrind,highland cattle,schafbock/widder,sau,gockel",
   ]},
-  { q: "Ein Dinosaurier", p: "wissen", t: [
+  { q: "Ein Dinosaurier", p: "wissen", h: "saurus saurier raptor ceratops", t: [
     "t-rex/tyrannosaurus/tyrannosaurus rex,triceratops",
     "velociraptor/raptor,stegosaurus,brachiosaurus,diplodocus",
     "pterodactylus/flugsaurier,ankylosaurus,spinosaurus,brontosaurus,parasaurolophus,dinosaurier",
     "allosaurus,iguanodon,apatosaurus,pachycephalosaurus,compsognathus,dilophosaurus,carnotaurus,argentinosaurus,plesiosaurus,mosasaurus",
     "archaeopteryx,giganotosaurus,therizinosaurus,deinonychus,oviraptor,gallimimus,microraptor,baryonyx,edmontosaurus,maiasaura,protoceratops,styracosaurus,plateosaurus,coelophysis,herrerasaurus,ichthyosaurus,quetzalcoatlus,suchomimus,amargasaurus,troodon",
   ]},
-  { q: "Ein Körperteil", p: "wissen", t: [
+  { q: "Ein Körperteil", p: "wissen", h: "knochen muskel drüse sehne zahn finger", t: [
     "hand,kopf,arm,bein",
     "fuss,nase,auge,mund,ohr,finger,herz",
     "knie,ellbogen,schulter,bauch,rücken,zeh,zunge,zahn,haare,hals,gehirn/hirn",
     "lunge,leber,niere,magen,darm,daumen,ferse,knöchel,handgelenk,hüfte,wade,stirn,kinn,wange,lippe,augenbraue,wimper,nabel,po/hintern",
     "milz,blinddarm,bauchspeicheldrüse,gallenblase,schilddrüse,zwerchfell,kniescheibe,schlüsselbein,steissbein,achillessehne,trommelfell,gaumenzäpfchen/zäpfchen,netzhaut,iris,pupille,kehlkopf,adamsapfel,ohrläppchen,nasenflügel,achselhöhle,kniekehle,rippe,wirbelsäule,schienbein",
   ]},
-  { q: "Ein Werkzeug", p: "alltag", t: [
+  { q: "Ein Werkzeug", p: "alltag", h: "zange säge hammer schlüssel messer bohrer feile schaber meissel schrauber pinsel kelle schere", t: [
     "hammer,schraubenzieher/schraubendreher",
     "säge,zange,bohrmaschine/bohrer,schraubenschlüssel",
     "meissel,feile,akkuschrauber,wasserwaage,massband/meter,cutter/teppichmesser,schleifpapier,leiter",
     "inbusschlüssel,rohrzange,spachtel,hobel,kelle,axt,beil,stichsäge,kreissäge,schraubstock,lötkolben,heissklebepistole,zwinge,pinsel,rolle/farbroller",
     "seitenschneider,ahle,stemmeisen,fuchsschwanz,winkelschleifer/flex,nietzange,abisolierzange,drehmomentschlüssel,senkkopf,glättkelle,brechstange/kuhfuss,vorschlaghammer,laubsäge,japansäge,schlagschnur,lasermessgerät,multimeter,multitool,taschenmesser,schmirgelpapier",
   ]},
-  { q: "Ein Pizzabelag", p: "essen", t: [
+  { q: "Ein Pizzabelag", p: "essen", h: "käse wurst salami schinken pilze sauce", t: [
     "salami,käse/mozzarella,tomaten/tomatensauce",
     "schinken,pilze/champignons,peperoni,ananas,oliven,zwiebeln",
     "thunfisch,paprika,mais,basilikum,oregano,knoblauch,speck,rucola,spinat,kapern",
     "sardellen,artischocken,gorgonzola,parmesan,prosciutto,ei,hackfleisch,poulet/hähnchen,kebab,peperoncini,jalapeños,brokkoli,zucchini,aubergine",
     "trüffel,burrata,nduja,feigen,birne,honig,walnüsse,pistazien,meeresfrüchte,crevetten/garnelen,muscheln,lachs,kartoffeln,rosmarin,ziegenkäse,pesto,salsiccia,würstchen,banane,mais,curry",
   ]},
-  { q: "Eine Nudelsorte", p: "essen", t: [
+  { q: "Eine Nudelsorte", p: "essen", h: "nudeln nudel pasta", t: [
     "spaghetti,penne",
     "fusilli/spiralnudeln,lasagne,makkaroni/maccheroni,tortellini,farfalle",
     "ravioli,tagliatelle,spätzle,rigatoni,gnocchi,hörnli,linguine,bandnudeln",
     "fettuccine,cannelloni,orecchiette,pappardelle,conchiglie,ditalini,buchstabennudeln,ramen,udon,glasnudeln,reisnudeln,schupfnudeln,maultaschen",
     "orzo/kritharaki,bucatini,cavatappi,gemelli,trofie,strozzapreti,paccheri,mafaldine,radiatori,campanelle,casarecce,soba,pierogi,vermicelli,capellini,agnolotti,anelli,stelline,spaghettini,pici",
   ]},
-  { q: "Ein Dessert", p: "essen", t: [
+  { q: "Ein Dessert", p: "essen", h: "kuchen torte creme pudding mousse glace schnitte strudel küchlein parfait sorbet", t: [
     "eis/glace,kuchen,schokoladenkuchen",
     "tiramisu,pudding,schokoladenmousse/mousse au chocolat,apfelstrudel,käsekuchen,crêpes",
     "panna cotta,creme brulee/crème brûlée,brownie,obstsalat,muffin,waffeln,donut,meringue/meringues,cupcake",
     "rote grütze,kaiserschmarrn,germknödel,vermicelles,zwetschgenkuchen,schwarzwälder kirschtorte,profiteroles,sorbet,parfait,baklava,churros,banana split,coupe dänemark",
     "zabaione,tarte tatin,pavlova,trifle,eton mess,clafoutis,mochi,affogato,semifreddo,kulfi,gulab jamun,flan,crema catalana,mille-feuille/cremeschnitte,eclair,windbeutel,dampfnudeln,apfelküchlein,birnel,meringue mit rahm,coupe romanoff",
   ]},
-  { q: "Etwas im Garten", p: "alltag", t: [
+  { q: "Etwas im Garten", p: "alltag", h: "baum strauch blume beet haus stuhl tisch zwerg", t: [
     "blumen,baum,gras/rasen",
     "rasenmäher,gartenschlauch/schlauch,gartenzwerg,sträucher/busch,gemüse,grill,schaukel",
     "zaun,hecke,gartenstuhl,gartentisch,trampolin,sandkasten,teich,gewächshaus,giesskanne,schubkarre,rechen,schaufel,vogelhaus",
     "kompost,beet,hochbeet,regentonne,gartenhaus,sonnenschirm,hängematte,planschbecken,pool,brunnen,igel,regenwurm,maulwurf,schnecken",
     "insektenhotel,vogeltränke,steingarten,kräuterspirale,rankgitter,pergola,laube,windspiel,solarlampe,mähroboter,laubbläser,heckenschere,vertikutierer,unkraut,löwenzahn,obstbaum,apfelbaum,beerenstrauch,maulwurfshügel,feuerstelle",
   ]},
-  { q: "Ein Raum im Haus", p: "alltag", t: [
+  { q: "Ein Raum im Haus", p: "alltag", h: "zimmer raum keller kammer küche halle saal", t: [
     "küche,wohnzimmer,schlafzimmer,badezimmer/bad",
     "kinderzimmer,keller,esszimmer,toilette/wc,flur/gang",
     "büro/arbeitszimmer,dachboden/estrich,gästezimmer,waschküche,garage,abstellraum",
     "treppenhaus,eingang/eingangshalle,balkon,terrasse,wintergarten,ankleidezimmer,speisekammer,vorratsraum,hobbyraum,gästetoilette",
     "bibliothek,musikzimmer,fitnessraum,sauna,heimkino,weinkeller,werkstatt,spielzimmer,veranda,loggia,mansarde,dachkammer,diele,heizungsraum,technikraum,wäschekammer,vestibül,salon,rumpelkammer,panic room",
   ]},
-  { q: "Etwas im Büro", p: "alltag", t: [
+  { q: "Etwas im Büro", p: "alltag", h: "stift papier ordner maschine schrank drucker tisch stuhl", t: [
     "computer,schreibtisch,drucker",
     "stuhl/bürostuhl,stift/kugelschreiber,papier,telefon,laptop,kaffeemaschine",
     "bildschirm/monitor,tastatur,maus,ordner,hefter/bostitch,locher,kalender,notizblock,post-it/haftnotizen,chef,kollegen",
     "büroklammer,kopierer,whiteboard,flipchart,aktenschrank,papierkorb,schere,kleber,lineal,taschenrechner,headset,beamer,pflanze,wasserspender",
     "aktenvernichter/schredder,laminiergerät,stempel,stempelkissen,briefwaage,tesafilm/klebeband,abroller,etikettendrucker,dockingstation,trennwand,kaffeetasse,teeküche,sitzungszimmer,pinnwand,reissnagel,heftklammern,briefablage,visitenkarten,namensschild,kabelsalat",
   ]},
-  { q: "Ein Baum", p: "natur", t: [
+  { q: "Ein Baum", p: "natur", h: "baum tanne eiche buche palme kiefer ahorn linde birke weide pappel fichte", t: [
     "eiche,tanne,apfelbaum",
     "buche,birke,fichte,kastanie,ahorn,palme,kirschbaum",
     "linde,weide/trauerweide,kiefer/föhre,lärche,pappel,ulme,esche,walnussbaum,olivenbaum,birnbaum",
     "eibe,zeder,mammutbaum,affenbrotbaum/baobab,zypresse,platane,magnolie,eberesche/vogelbeere,hainbuche,erle,feigenbaum,zitronenbaum,bonsai",
     "ginkgo,eukalyptus,mangrove,sequoia,douglasie,arve,zirbe,robinie,götterbaum,tulpenbaum,korkeiche,drachenbaum,kapokbaum,banyanbaum,teak,mahagoni,ebenholz,balsabaum,jacaranda,flammenbaum",
   ]},
-  { q: "Ein Edelstein oder Metall", p: "natur", t: [
+  { q: "Ein Edelstein oder Metall", p: "natur", h: "stein kristall erz gold silber quarz", t: [
     "gold,diamant,silber",
     "eisen,kupfer,rubin,smaragd,saphir,platin",
     "aluminium,bronze,stahl,messing,zinn,blei,perle,bernstein,amethyst",
     "titan,zink,nickel,chrom,quecksilber,opal,topas,jade,türkis,granat,aquamarin,bergkristall",
     "lapislazuli,malachit,onyx,turmalin,peridot,tansanit,mondstein,tigerauge,rosenquarz,citrin,obsidian,achat,koralle,palladium,rhodium,iridium,osmium,wolfram,kobalt,lithium,uran,magnesium,mithril",
   ]},
-  { q: "Etwas Heisses", p: "natur", t: [
+  { q: "Etwas Heisses", p: "natur", h: "ofen feuer suppe kaffee quelle sauce", t: [
     "sonne,feuer,herd/kochherd",
     "lava,vulkan,kaffee,tee,backofen/ofen,suppe,sommer",
     "wüste,sauna,bügeleisen,heizung,kerze,grill,glühbirne,fieber,chili,heisse schokolade,wärmflasche",
     "föhn,lötkolben,toaster,pfanne,wasserkocher,dusche,whirlpool,heisse quelle,thermalbad,glühwein,raclette,fondue,kamin,dampf",
     "magma,sonnenkern,erdkern,venus,merkur,schmiedeofen,hochofen,glut,asphalt im sommer,sahara,death valley,geysir,peperoni,habanero,wasabi,tabasco,sriracha,sauerstoffflasche,plasma,blitz",
   ]},
-  { q: "Ein Hobby", p: "freizeit", t: [
+  { q: "Ein Hobby", p: "freizeit", inc: [23,24,26,66,39], h: "spielen sammeln fahren bauen laufen tanzen malen sport schauen gucken reiten schwimmen wandern lesen kochen backen basteln bau steigen fliegen angeln", t: [
     "lesen,fussball/fußball,gamen/gaming/videospiele",
     "zeichnen/malen,schwimmen,musik,reiten,tanzen,kochen,backen",
     "fotografieren,wandern,stricken,gärtnern,angeln,joggen,singen,klettern,radfahren,basteln,lego",
     "nähen,häkeln,töpfern,briefmarken sammeln,modellbau,schach,puzzeln,kalligrafie,yoga,tagebuch schreiben,bloggen,youtube,programmieren",
     "vogelbeobachtung,geocaching,imkern,origami,schnitzen,sticken,makramee,bonsai,aquaristik,sternegucken/astronomie,ahnenforschung,cosplay,larp,jonglieren,zaubern,bogenschiessen,drohne fliegen,modelleisenbahn,lockpicking,speedcubing",
   ]},
-  { q: "Etwas auf der Kirmes oder im Freizeitpark", p: "freizeit", t: [
+  { q: "Etwas auf der Kirmes oder im Freizeitpark", p: "freizeit", h: "bahn karussell bude schaukel", t: [
     "achterbahn,riesenrad,zuckerwatte",
     "karussell,autoscooter,geisterbahn,gebrannte mandeln,schiessbude,losbude",
     "wasserbahn,freifallturm,kettenkarussell,spiegelkabinett,popcorn,magenbrot,lebkuchenherz,crêpes,bratwurst,ballone",
     "dosenwerfen,entenangeln,hau den lukas,break dance,looping,wilde maus,teetassen,kinderkarussell,riesenschaukel,maskottchen,warteschlange,fastpass",
     "kettenflieger,rotor,top spin,shaker,boxbude,wahrsagerin,zuckerapfel/liebesapfel,schokofrüchte,türkischer honig,mandelbrennerei,looping-achterbahn,launch coaster,wildwasserbahn,parkplatz,souvenirshop,fotopoint,feuerwerk,parade,zauberer",
   ]},
-  { q: "Etwas, das man in den Urlaub mitnimmt", p: "freizeit", t: [
+  { q: "Etwas, das man in den Urlaub mitnimmt", p: "freizeit", h: "creme tasche brille schuhe buch kabel", t: [
     "koffer,kleider/kleidung,pass/reisepass,handy",
     "sonnencreme,sonnenbrille,badehose/bikini,zahnbürste,ladegerät,geld",
     "buch,kopfhörer,kamera,tickets/flugticket,kreditkarte,medikamente,adapter,hut,handtuch",
     "reiseführer,powerbank,kissen,schlafmaske,ohrstöpsel,snacks,wasserflasche,mückenspray,erste-hilfe-set,regenschirm,kulturbeutel,ausweis/id",
     "schnorchel,taucherbrille,luftmatratze,kartenspiel,reisetagebuch,vorhängeschloss,reisewaschmittel,wäscheleine,taschenlampe,kompass,taschenmesser,stofftier/kuscheltier,laptop,e-reader,versicherungskarte,impfausweis,visum,fremdwährung,flip flops,strandtuch",
   ]},
-  { q: "Ein Tanz", p: "freizeit", t: [
+  { q: "Ein Tanz", p: "freizeit", h: "tanz", t: [
     "walzer,ballett,hip hop/hiphop",
     "salsa,tango,breakdance,disco,rock n roll",
     "cha cha cha,samba,rumba,foxtrott,square dance,line dance,macarena,limbo,polka,jive",
     "flamenco,bauchtanz,stepptanz,swing,lindy hop,quickstep,paso doble,bachata,kizomba,zumba,contemporary,jazzdance,twerk,moonwalk,floss",
     "schuhplattler,haka,bollywood,capoeira,can-can,charleston,tarantella,sirtaki,menuett,mazurka,polonaise,volkstanz,voguing,krumping,popping,locking,electric slide,cotton eye joe,gangnam style,ententanz",
   ]},
-  { q: "Ein Fabelwesen", p: "wissen", t: [
+  { q: "Ein Fabelwesen", p: "wissen", h: "drache geist wesen monster riese zwerg fee elfe", t: [
     "drache,einhorn,meerjungfrau",
     "vampir,werwolf,zombie,geist,fee,hexe",
     "elfe,zwerg,troll,riese,phönix,pegasus,kobold,yeti,monster",
@@ -496,7 +496,7 @@ window.FUNDSTUECK_PROMPTS = [
     "hausverbot,hausarrest,hausmannskost,hausbau,hausbesitzer,hausgemacht,hausfassade,hausapotheke,hausrat,hausverwaltung",
     "hausse,hausierer,hausgeist,hausschwamm,hausmusik,hausrotschwanz,haussperling,hausstaubmilbe,hausdurchsuchung,hausnotruf,hauskatze,hausbank,hauswein,hauswirtschaft,hausmarke",
   ]},
-  { q: "Etwas Klebriges", p: "alltag", t: [
+  { q: "Etwas Klebriges", p: "alltag", h: "kleber sirup harz band", t: [
     "kleber/leim,honig,kaugummi",
     "klebeband/tesafilm,sirup,marmelade/konfitüre,zuckerwatte,sticker",
     "harz,karamell,nutella,erdnussbutter,pflaster,post-it,schleim/slime,lollipop/lolli,klebstoff",
