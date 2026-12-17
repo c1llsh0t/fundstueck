@@ -150,19 +150,25 @@
   // ================= Antwort-Erkennung (matcher.js) =================
   const MATCH = window.PlungeMatcher;
   const INDEX = { de: [], en: [] };
-  let DICTS = null;
-  function dicts() {
-    if (!DICTS) DICTS = {
-      ing: { exact: new Set((window.PLUNGE_WORDS_ING || "").split(" ")) },
-      ung: { exact: new Set((window.PLUNGE_WORDS_UNG || "").split(" ")), compound: true, lenient: 6, trigrams: trigramSet(window.PLUNGE_TRIGRAMS_DE || "") },
-    };
-    return DICTS;
+  const DICTS = {};
+  function dictFor(p) {
+    if (!p.rule) return null;
+    const arg = p.rule.split(":")[1];
+    const key = lang + ":" + arg;
+    if (DICTS[key]) return DICTS[key];
+    if (lang === "en") {
+      const src = (window.PLUNGE_RULEWORDS_EN || {})[arg] || "";
+      return (DICTS[key] = { exact: new Set(src.split(" ")) });
+    }
+    if (!DICTS.tri) DICTS.tri = trigramSet(window.PLUNGE_TRIGRAMS_DE || "");
+    const src = arg === "ung" ? window.PLUNGE_WORDS_UNG || "" : "";
+    return (DICTS[key] = { exact: new Set(src.split(" ")), compound: true, lenient: 3, trigrams: DICTS.tri });
   }
   function trigramSet(s) { const t = new Set(); for (let i = 0; i + 3 <= s.length; i += 3) t.add(s.slice(i, i + 3)); return t; }
   function index(pi) { return INDEX[lang][pi] || (INDEX[lang][pi] = MATCH.buildIndex(PROMPTS()[pi])); }
   function lookup(pi, input) {
     const p = PROMPTS()[pi];
-    const dict = p.rule ? dicts()[p.rule.split(":")[1]] : null;
+    const dict = dictFor(p);
     return MATCH.lookup(index(pi), p, input, lang, { plurals: window.PLUNGE_PLURALS_DE, dict });
   }
 

@@ -88,21 +88,22 @@
     return best ? idx.map.get(best) : null;
   }
 
-  // Regel-Begriffe (z. B. Wörter auf -ing / -ung)
+  // Regel-Begriffe: Wortende ("suffix:ing") oder Wortanfang ("prefix:haus")
   function ruleCheck(prompt, input, dict) {
-    if (!prompt.rule) return null;
+    if (!prompt.rule || !dict) return null;
     const [type, arg] = prompt.rule.split(":");
-    if (type !== "suffix") return null;
     const ws = words(input);
     if (ws.length !== 1) return null;
     const w = ws[0];
-    if (!w.endsWith(arg) || w.length < arg.length + 1) return null;
-    if (!dict) return null;
+    const isSuffix = type === "suffix";
+    if (isSuffix ? !w.endsWith(arg) : !w.startsWith(arg)) return null;
+    if (w.length < arg.length + 1) return null;
     if (dict.exact.has(w)) return true;
-    // Zusammensetzungen (Kinder+betreuung): Endet mit einem bekannten Wort, Rest ist mind. 2 Buchstaben
-    if (dict.compound) for (let i = 2; i <= w.length - arg.length - 2; i++) if (dict.exact.has(w.slice(i))) return true;
-    // Grosszügig (deutsch -ung): fast jedes Verb bildet ein Nomen auf -ung (Impfung, Umleitung …)
-    if (dict.lenient && w.length >= dict.lenient && /[aeiouy]/.test(w.slice(0, -arg.length)) && !/(.)\1\1/.test(w)) {
+    const rest = isSuffix ? w.slice(0, -arg.length) : w.slice(arg.length);
+    // Zusammensetzungen (Kinder+betreuung): endet mit einem bekannten Wort
+    if (isSuffix && dict.compound) for (let i = 2; i <= w.length - arg.length - 2; i++) if (dict.exact.has(w.slice(i))) return true;
+    // Grosszügig (Deutsch): jede plausible Wortbildung, Fantasiewörter fallen über die Buchstaben-Dreiergruppen raus
+    if (dict.lenient && rest.length >= dict.lenient && /[aeiouy]/.test(rest) && !/(.)\1\1/.test(w)) {
       if (!dict.trigrams) return true;
       const x = "^" + w + "$";
       for (let i = 0; i + 3 <= x.length; i++) if (!dict.trigrams.has(x.slice(i, i + 3))) return null;
